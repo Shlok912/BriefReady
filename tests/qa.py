@@ -134,6 +134,7 @@ try:
     require(digest(artifact)==before,"Committed offline export differed from rebuilt file; regenerate and review before release.")
     report["offline_sha256"]=before
     run("offline_smoke",[sys.executable,"tests/offline_smoke.py"])
+    run("claude-review-smoke",[sys.executable,"tests/claude_review_smoke.py"])
     report["status"]="PASS"
 except Exception as exc:
     report["status"]="FAIL"

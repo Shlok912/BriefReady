@@ -1,0 +1,44 @@
+[
+  {
+    "viewport": "desktop-local",
+    "three_samples": true,
+    "idioms": true,
+    "true_exclusions": true,
+    "sensitive_approved_values_withheld": true,
+    "no_unapproved_scope": true,
+    "static_csp": false,
+    "source_recovery": true,
+    "manual_note_isolation": true,
+    "pageErrors": [],
+    "cspErrors": [],
+    "remoteRequests": []
+  },
+  {
+    "viewport": "mobile-local",
+    "three_samples": true,
+    "idioms": true,
+    "true_exclusions": true,
+    "sensitive_approved_values_withheld": true,
+    "no_unapproved_scope": true,
+    "static_csp": false,
+    "source_recovery": true,
+    "manual_note_isolation": true,
+    "pageErrors": [],
+    "cspErrors": [],
+    "remoteRequests": []
+  },
+  {
+    "viewport": "mobile-static",
+    "three_samples": true,
+    "idioms": true,
+    "true_exclusions": true,
+    "sensitive_approved_values_withheld": true,
+    "no_unapproved_scope": true,
+    "static_csp": true,
+    "source_recovery": true,
+    "manual_note_isolation": true,
+    "pageErrors": [],
+    "cspErrors": [],
+    "remoteRequests": []
+  }
+]

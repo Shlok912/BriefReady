@@ -1,4 +1,4 @@
-import {analyzeLocal,validateInput,makeBrief,makeClientBrief,questionsFor,canConfirmExclusion,MAX_INPUT} from "./engine.mjs";
+import {analyzeLocal,validateInput,makeBrief,makeClientBrief,questionsFor,canConfirmExclusion,reviewSafety,MAX_INPUT} from "./engine.mjs";
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const themeButton=$("theme-toggle");
@@ -34,6 +34,20 @@ function syncMobileNavigation(){
 }
 function queueNav(){if(!navFrame)navFrame=requestAnimationFrame(syncMobileNavigation);}
 window.addEventListener("scroll",queueNav,{passive:true});window.addEventListener("resize",queueNav);
+// Older browser builds may scroll keyboard focus beneath fixed mobile controls.
+document.addEventListener("focusin",e=>{
+  const target=e.target;
+  if(window.innerWidth>680||!target.closest?.(".panel")||!target.matches(":focus-visible"))return;
+  requestAnimationFrame(()=>{
+    if(document.activeElement!==target)return;
+    const nav=document.querySelector(".mobile-navigation");
+    const action=document.documentElement.classList.contains("mobile-draft-action-visible")?document.querySelector(".mobile-workflow-action"):null;
+    const top=Math.min(window.innerHeight,nav?.getBoundingClientRect().top??innerHeight,action?.getBoundingClientRect().top??innerHeight)-8;
+    const rect=target.getBoundingClientRect();
+    if(rect.bottom>top&&rect.height<top)window.scrollBy({top:rect.bottom-top,behavior:"instant"});
+    else if(rect.top>=top)window.scrollBy({top:rect.top-12,behavior:"instant"});
+  });
+});
 queueNav();
 const samples={
  bakery:"Build a modern website for my bakery with an online menu. I will send the photos. Need it ASAP. No online payments.",
@@ -114,7 +128,10 @@ function editForm(i,card){
   const choices=i.evidence?["confirmed","unclear"]:["missing"];for(const v of choices){const o=el("option",null,v==="confirmed"?"Confirmed by you":v==="unclear"?"Unclear / open":"Missing decision");o.value=v;sel.append(o);}sel.value=i.status;f.append(sl,sel);
   const hint=el("p",null,"Changing the wording is your interpretation. Compare the original source; exclusions remain constraints, not deliverables.");f.append(hint);
   const acts=el("div","item-actions");acts.append(button("Save review","approve",()=>{if(dirty)return;const v=t.value.trim();if(!v){t.focus();return;}i.value=v;i.status=sel.value;i.review=sel.value==="confirmed"?"approved":"pending";i.edited=v!==i.evidence?.quote; // Manual user interpretation retains the original quote.
-    i.excluded=i.excluded||/\b(?:no|not|without|exclude|avoid|never)\b/i.test(v);refresh("Review saved.");}),button("Cancel","reject",()=>{f.remove();card.querySelector(".edit-item")?.focus();}));f.append(acts);card.append(f);
+    const protection=reviewSafety(v,i.evidence?.quote||"");
+    if(i.origin==="ai"&&i.sensitive)protection.sensitive=true;
+    if(i.origin==="ai"&&i.excluded)protection.excluded=true;
+    Object.assign(i,protection);refresh("Review saved.");}),button("Cancel","reject",()=>{f.remove();card.querySelector(".edit-item")?.focus();}));f.append(acts);card.append(f);
   f.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();f.remove();card.querySelector(".edit-item")?.focus();}});t.focus();
 }
 function render(){
@@ -130,7 +147,7 @@ function render(){
     const evidenceLabel=!i.evidence?"No source quote · ask client":i.edited?"Edited interpretation · original quote":i.review==="approved"?"Source quote · human reviewed":i.review==="rejected"?"Source quote · rejected":"Source quote · not approval";
     card.append(el("div","evidence-label"+(!i.evidence?" missing-evidence":""),evidenceLabel));
     if(i.evidence){const q=button("","quote",()=>evidence(i));q.append(el("strong",null,"Show exact source"),document.createTextNode("“"+i.evidence.quote+"”"));card.append(q);}
-    card.append(el("p",null,i.reason)); if(i.contextOnly)card.append(el("p",null,"Context only — excluded from deliverables."));
+    card.append(el("p",null,i.reason)); if(i.contextOnly)card.append(el("p",null,"Context only — excluded from deliverables.")); if(i.sensitive)card.append(el("p",null,"Potential private details — kept out of the client brief and checklist. Redact manually before sharing."));
     const acts=el("div","item-actions");
     if(i.review==="rejected"||i.review==="approved"){acts.append(button("Undo review","undo",()=>{if(dirty)return; i.review="pending";if(i.excluded&&!i.edited)i.status="unclear";refresh("Review undone.");}));if(i.review==="approved")acts.append(button("Edit","edit-item",()=>editForm(i,card)));}
     else {

@@ -256,3 +256,10 @@ footer{color:var(--muted);font-size:11px;padding:12px 24px;border-top:1px solid 
 textarea,#client-draft,.sample-picker select,.edit-form select{border-color:var(--control-line)}
 textarea:focus,#client-draft:focus,.sample-picker select:focus,.edit-form select:focus{border-color:var(--focus)}
 #main:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+
+.export-scope-note{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 2px}
+@media(max-width:680px){
+  html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  html.mobile-draft-action-visible{scroll-padding-bottom:calc(135px + env(safe-area-inset-bottom))}
+  .panel :focus-visible,.mobile-draft-action-visible .panel :focus-visible{scroll-margin-bottom:8px}
+}

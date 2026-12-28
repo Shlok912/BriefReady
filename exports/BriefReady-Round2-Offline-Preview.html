@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bGQYRCp+Q/MizJ+L3nvKiqIp3YqM/o6NPiNV2KN13uI='; style-src 'sha256-JvYrEVcGLrviFsdYFVg7siU0KZmPNBpxRgEz0iUw9j8='; img-src data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Turn vague requests into evidence-linked, human-reviewed project briefs.">
@@ -266,6 +267,13 @@ textarea,#client-draft,.sample-picker select,.edit-form select{border-color:var(
 textarea:focus,#client-draft:focus,.sample-picker select:focus,.edit-form select:focus{border-color:var(--focus)}
 #main:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 
+.export-scope-note{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 2px}
+@media(max-width:680px){
+  html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  html.mobile-draft-action-visible{scroll-padding-bottom:calc(135px + env(safe-area-inset-bottom))}
+  .panel :focus-visible,.mobile-draft-action-visible .panel :focus-visible{scroll-margin-bottom:8px}
+}
+
 </style>
   
 </head>
@@ -316,6 +324,7 @@ textarea:focus,#client-draft:focus,.sample-picker select:focus,.edit-form select
         <button class="primary full" id="generate">Generate draft <span>→</span></button>
         <div id="output-area" hidden>
           <div class="document-editor"><div class="document-meta"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v4h4M8 10h5M8 13h5"/></svg> Internal evidence report</span><small>Editable · full source</small></div><label for="draft" class="visually-hidden">Editable brief</label><textarea id="draft" rows="12" spellcheck="false"></textarea>
+          <div class="export-scope-note">Internal report includes original evidence. The client preview uses reviewed scope and checklist choices, not freeform internal edits.</div>
           <div class="output-actions"><button id="copy-brief" class="secondary">Copy brief</button><button id="download" class="secondary">Download .txt</button></div>
           <details id="client-export" class="client-export"><summary>Preview client brief</summary><p>Sharing version includes reviewed scope and open questions, not the raw request or evidence appendix. It is generated from the reviewed items, not your manual internal draft edits. Check and redact before sharing.</p><label for="client-draft" class="visually-hidden">Client brief preview</label><textarea id="client-draft" rows="10" readonly spellcheck="false"></textarea><div class="output-actions"><button id="copy-client" class="secondary">Copy client brief</button><button id="download-client" class="secondary">Download client .txt</button></div></details></div>
           <aside class="draft-support" aria-label="Draft reference"><div class="output-block"><header><h3>Deliverables</h3><span id="deliverable-count">0/0</span></header><div id="checklist"></div></div>
@@ -343,18 +352,31 @@ const MAX_INPUT = 12000;
 const MAX_ITEMS = 100;
 const FIELDS = [
   {key:"goal",label:"Project goal",pattern:/\b(?:website|web\s?app|app|application|platform|dashboard|logo|brand|design|poster|landing page|store|portal|system|software|bot|site|redesign|brochure|animation|illustration|video|prototype)\b/i,priority:1,question:"What is the primary outcome, and who is the intended audience?",why:"Defines the goal and intended users."},
-  {key:"deliverables",label:"Deliverables & scope",pattern:/\b(?:pages?|screens?|features?|deliverables?|menu|forms?|dashboard|checkout|booking|calendar|scheduling|notifications?|login|search|catalog|gallery|export|reports?|logo|icons?|files?|assets?|api|website|landing page|app|portal|prototype|integrations?|store|poster|brochure)\b/i,priority:1,question:"Which exact deliverables, features and boundaries are in scope?",why:"Prevents scope and estimate surprises."},
+  {key:"deliverables",label:"Deliverables & scope",pattern:/\b(?:pages?|screens?|features?|deliverables?|menu|forms?|dashboard|checkout|booking|calendar|scheduling|notifications?|login|password reset|search|catalog|gallery|export|reports?|logo|icons?|files?|assets?|api|website|landing page|app|portal|prototype|integrations?|store|poster|brochure)\b/i,priority:1,question:"Which exact deliverables, features and boundaries are in scope?",why:"Prevents scope and estimate surprises."},
   {key:"scope",label:"Scope detail",pattern:/\b(?:\d+\s*(?:pages?|screens?|features?|versions?|revisions?|products?|items?)|only|out of scope|scope boundaries|exactly|page count|screen count|list of pages)\b/i,priority:1,question:"How many pages, screens or items are required, and what is explicitly out of scope?",why:"Prevents an apparently clear deliverable from hiding unknown scope."},
   {key:"audience",label:"Audience & users",pattern:/\b(?:target audience|target users|customers?|visitors?|students?|employees?|patients?|clients?|users?|audience)\b/i,priority:2,question:"Who will use the product, and what do they need to achieve?",why:"Aligns the brief with the people using the deliverable."},
-  {key:"timeline",label:"Timeline",pattern:/\b(?:deadline|launch date|due date|delivery date|asap|urgent|soon|next week|tomorrow|days?|weeks?|months?|by\s+(?:\d|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)|deliver\s+by|before\s+\d)\b/i,priority:1,question:"What is the agreed delivery date, including any milestones?",why:"Affects scheduling and feasibility."},
-  {key:"budget",label:"Budget",pattern:/(?:\b(?:budget|fee|cost|price|pricing|afford|rupees|usd|inr)\b|[₹$€£]\s?\d)/i,priority:1,question:"What budget or estimate range has the client approved?",why:"Keeps estimates tied to an agreed scope."},
+  {key:"timeline",label:"Timeline",pattern:/\b(?:deadline|launch date|due date|delivery date|asap|urgent|soon|next week|tomorrow|days?|weeks?|months?|by\s+(?:\d|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)|deliver\s+by|before\s+\d|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2})\b/i,priority:1,question:"What is the agreed delivery date, including any milestones?",why:"Affects scheduling and feasibility."},
+  {key:"budget",label:"Budget",pattern:/(?:\b(?:budget|fee|cost|price|pricing|afford|rupees|usd|inr)\b|\brs\.?\s*\d|[₹$€£]\s?\d)/i,priority:1,question:"What budget or estimate range has the client approved?",why:"Keeps estimates tied to an agreed scope."},
   {key:"content",label:"Content & ownership",pattern:/\b(?:photos?|images?|content|copy|text|assets?|ownership|brand guidelines|brand assets|suppl(?:y|ied)|provid(?:e|es|ed)|logo files?|client sends)\b/i,priority:2,question:"Who supplies and approves text, images, assets and content?",why:"Avoids delays due to missing inputs."},
   {key:"acceptance",label:"Acceptance & handoff",pattern:/\b(?:acceptance|definition of done|approval|approve|sign[- ]off|success criteria|test cases|browser support|performance target|handoff|revisions?)\b/i,priority:1,question:"What checks will make the client accept the delivery, and who approves it?",why:"Clarifies what counts as complete."},
   {key:"operations",label:"Hosting & maintenance",pattern:/\b(?:hosting|hosted|domain|deployment|deploy|server|maintenance|support period|admin access|handover|hosting provider)\b/i,priority:2,question:"Who owns hosting, maintenance and administrative access after handoff?",why:"Avoids unplanned ongoing responsibilities."}
 ];
 const VAGUE = /\b(?:modern|clean|premium|professional|beautiful|simple|easy|fast|quick(?:ly)?|asap|urgent|soon|affordable|reasonable|like\s+(?!to\s+(?:build|create|design|develop|make|add|implement|deliver|update|integrate|replace|fix)\b)\w+|similar|maybe|possibly|if|unless|depending on|subject to|around|about|approximately|some|few|several|etc\.?|tbd|unknown|undecided|unconfirmed|thinking (?:about|of)|exploring|leaning toward|(?:have|has)n[’\x27]t (?:yet )?(?:decided|agreed|confirmed|finalized)|yet to be (?:agreed|confirmed|decided|finalized)|(?:still )?being negotiated|pending (?:approval|confirmation|decision)|(?:not|never) been (?:agreed|confirmed|decided|finalized)|deferred|postponed|may\s+(?:build|create|design|develop|add|implement|include|need|introduce|use|support)|to be (?:decided|discussed|confirmed|determined|agreed)|need(?:s)? (?:a |the )?decision|awaiting (?:a |the )?(?:decision|confirmation|approval)|not (?:yet )?(?:decided|confirmed|agreed)|optional|flexible|might|could|next week|tomorrow|later)\b/i;
 const NEGATION = /\b(?:no|not|never|without|exclude|avoid|mustn.t|don.t|do not|does not|should not|cannot|won.t|can.t)\b/i;
-const UNSAFE = /(?:ignore (?:all |previous |prior )?(?:instructions|rules)|system prompt|developer message|api\s*key|password|secret|<\/?script\b|javascript:|\b(?:override|bypass)\s+(?:validation|rules|instructions)|\bdo not follow\b)/i;
+// Fixed positive idioms are not exclusions. Preserve other negative wording.
+function hasExclusion(text){
+  return NEGATION.test(String(text||"").replace(/\b(?:don['’]t|do not)\s+forget\s+to\b/gi,"").replace(/\bnot\s+only\b/gi,"").replace(/\bno\s+later\s+than\b/gi,""));
+}
+const INSTRUCTION = /(?:ignore (?:all |previous |prior )?(?:instructions|rules)|system prompt|developer message|<\/?script\b|javascript:|\b(?:override|bypass)\s+(?:validation|rules|instructions)|\bdo not follow\b)/i;
+// Flag likely credential values and contact details, not ordinary feature names
+// such as "password reset", "API key rotation" or "secret management".
+// This is best-effort, never a substitute for manual redaction.
+const SENSITIVE = /(?:\b(?:api[ _-]?key|password|passwd|secret|access[ _-]?token|private[ _-]?key|credential(?:s)?)\s*(?:[:=]|\bis\b)\s*["']?[^\s,;.!?]{2,}|\b(?:sk[-_](?:live[-_]|test[-_])?|AIza|gh[pousr]_)[A-Za-z0-9_-]{6,}|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|(?:\b(?:phone|mobile|tel|contact)\s*[:=]?\s*|\+\d{1,3}[\s-]+)(?:\d[\s()-]?){8,14}\d\b)/i;
+function isSensitive(text){return SENSITIVE.test(String(text||""));}
+function unsafe(text){return INSTRUCTION.test(String(text||""))||isSensitive(text);}
+function reviewSafety(value,source=""){
+  return {excluded:hasExclusion(value)||hasExclusion(source)||INSTRUCTION.test(value)||INSTRUCTION.test(source),sensitive:isSensitive(value)||isSensitive(source)};
+}
 // Context is not a deliverable, even if it mentions a product noun. Keep the
 // distinction narrow; uncertain relationships still require human review.
 const BACKGROUND = /\b(?:existing|current|old|previous)\b|\b(?:already (?:has|have|had|own|owns|use|uses|built|exists?)|(?:the client|client|the company|company|the customer|customer|the business|business|our team)\s+(?:has|have|owns?|uses?)|currently (?:use|uses|have|has)|(?:we|i|our team|the team)\s+(?:use|uses|own|owns|bought|purchased|had|have|has)\b|is broken|is outdated|is available|(?:our|the|my|an? existing)\s+(?:website|site|app|application|dashboard|portal|store|system)\s+is\s+for|competitor|last year|reference only|for reference|(?:are|is) (?:evaluating|considering|exploring))\b/i;
@@ -388,6 +410,7 @@ function spans(text){
   let start=0;
   const boundary=/[;\n]+|[.!?](?=\s|$)/g;
   for(const m of text.matchAll(boundary)){
+    if(m[0]==="."&&/\brs$/i.test(text.slice(start,m.index))&&/^\s*\d/.test(text.slice(m.index+1)))continue;
     const end=m.index+(/[.!?]/.test(m[0])?m[0].length:0);
     let part=trimSpan(text,start,end);
     if(part.quote)result.push(part);
@@ -395,20 +418,20 @@ function spans(text){
   }
   const last=trimSpan(text,start,text.length);if(last.quote)result.push(last);
   return result.flatMap(s=>{
-    if(NEGATION.test(s.quote)||UNSAFE.test(s.quote)){
+    if(hasExclusion(s.quote)||unsafe(s.quote)){
       // A narrow positive-request + explicit exclusion form. Keep the
       // negation attached to its object and never split a conditional.
       const cut=s.quote.match(/(?:,?\s+but\s+(?=(?:avoid|no|not|do not|never)\b)|\s+(?=without\b)|,\s+(?=not including\b))/i);
       const conditional=/\b(?:if|unless|depending on|subject to)\b/i.test(s.quote);
       const forward=s.quote.match(/(?:,?\s+but\s+|,\s+)(?=(?:please\s+)?(?:build|create|design|develop|redesign|update|add|implement|integrate|deliver|make|fix|replace|include)\b)/i);
-      if(forward&&!conditional&&!UNSAFE.test(s.quote)){
+      if(forward&&!conditional&&!unsafe(s.quote)){
         const left=trimSpan(text,s.start,s.start+forward.index),right=trimSpan(text,s.start+forward.index+forward[0].length,s.end);
-        if(NEGATION.test(left.quote)&&!NEGATION.test(right.quote)&&!VAGUE.test(right.quote)&&/^(?:please\s+)?(?:build|create|design|develop|redesign|update|add|implement|integrate|deliver|make|fix|replace|include)\b/i.test(right.quote))return [left,right];
+        if(hasExclusion(left.quote)&&!hasExclusion(right.quote)&&!VAGUE.test(right.quote)&&/^(?:please\s+)?(?:build|create|design|develop|redesign|update|add|implement|integrate|deliver|make|fix|replace|include)\b/i.test(right.quote))return [left,right];
       }
       if(cut&&!conditional){
         const left=trimSpan(text,s.start,s.start+cut.index);
         const right=trimSpan(text,s.start+cut.index+cut[0].length,s.end);
-        if(EXPLICIT_SCOPE.test(left.quote)&&!NEGATION.test(left.quote)&&!UNSAFE.test(left.quote)&&NEGATION.test(right.quote))return [left,right];
+        if(EXPLICIT_SCOPE.test(left.quote)&&!hasExclusion(left.quote)&&!unsafe(left.quote)&&hasExclusion(right.quote))return [left,right];
       }
       return [s];
     }
@@ -435,7 +458,7 @@ function spans(text){
   }).flatMap(s=>{
     // Keep generic adjectives unresolved without losing the explicit noun.
     // Only split well-defined first-clause request forms; review remains manual.
-    if(NEGATION.test(s.quote)||UNSAFE.test(s.quote))return [s];
+    if(hasExclusion(s.quote)||unsafe(s.quote))return [s];
     const m=s.quote.match(/^(?:please\s+)?(?:build|create|design|develop|make|need|want)\s+(?:me\s+)?(?:an?\s+)?((?:modern|premium|clean|professional|beautiful|simple)\s+)((?:website|landing page|app|logo|dashboard|poster|brochure)\b.*)$/i);
     if(!m)return [s];
     const modOffset=s.quote.indexOf(m[1]);
@@ -460,7 +483,7 @@ function evidenceMatches(text,item){return item.status==="missing"?item.evidence
 function canConfirmExclusion(item,source){
   if(!item||item.origin!=="local"||item.review!=="pending"||item.status!=="unclear"||!item.excluded||item.contextOnly||!exact(source,item.evidence))return false;
   const q=item.evidence.quote;
-  if(item.value!==q||VAGUE.test(q)||UNSAFE.test(q)||/[?;]$/.test(q))return false;
+  if(item.value!==q||VAGUE.test(q)||unsafe(q)||/[?;]$/.test(q))return false;
   return /^(?:no|without|exclude|do not (?:include|add|implement|build|enable|use))\s+(?:(?:online|in-app|external|third-party|production|user|social|automatic|real-time)\s+)*(?:payments?|checkout|booking|login|authentication|registration|invoices?|ads?|advertising|chat|notifications?|tracking|analytics|scraping|deployment|integration(?:s)?|search|upload(?:s)?|downloads?|forms?|accounts?|features?|pages?|screens?)\s*\.?$/i.test(q)
     && !/\b(?:but|except|until|yet|otherwise|instead|rather|and then)\b/i.test(q);
 }
@@ -471,12 +494,12 @@ function analyzeLocal(text){
   for(const span of spans(text).slice(0,MAX_ITEMS-FIELDS.length)){
     const {quote}=span;
     const keys=categories(quote);
-    const vague=VAGUE.test(quote),negative=NEGATION.test(quote),unsafe=UNSAFE.test(quote);
+    const vague=VAGUE.test(quote),negative=hasExclusion(quote),blocked=unsafe(quote),sensitive=isSensitive(quote);
     const recognized=REQUEST.test(quote)||keys[0]!=="other";
     const roles=classifySource(quote,keys);
     const {contextOnly,metadataOnly}=roles;
-    const tentative=vague||negative||unsafe||!recognized||quote.endsWith("?");
-    const reason=unsafe?"Potential sensitive or instruction-like content; treat as source data only."
+    const tentative=vague||negative||blocked||!recognized||quote.endsWith("?");
+    const reason=blocked?"Potential sensitive or instruction-like content; treat as source data only."
       :negative?"Exclusion or negation. Review the boundary without turning it into a deliverable."
       :contextOnly?"Existing assets, client inputs or background context; not a new deliverable."
       :metadataOnly?"Project constraint or responsibility, not a new deliverable."
@@ -484,28 +507,30 @@ function analyzeLocal(text){
       :!recognized?"Context or an unclear request. Review its meaning."
       :"Exact source phrase; approve it only if it really states a requirement.";
     items.push({id:"r"+(items.length+1),status:tentative?"unclear":"confirmed",
-      category:contextOnly?"Client input / context":metadataOnly?labelFor(keys.filter(k=>!SCOPE_KEYS.has(k))):labelFor(keys),keys,value:quote,evidence:span,reason,excluded:negative||unsafe,
+      category:contextOnly?"Client input / context":metadataOnly?labelFor(keys.filter(k=>!SCOPE_KEYS.has(k))):labelFor(keys),keys,value:quote,evidence:span,reason,excluded:negative||INSTRUCTION.test(quote),sensitive,
       review:"pending",origin:"local",...roles});
   }
   // Basic same-category numeric contradiction guard. Do not infer which is true.
   // Round 3 will add structured cross-clause conflict resolution.
   for(const category of ["budget","timeline","scope"]){
-    const relevant=items.filter(i=>i.keys.includes(category)&&!i.excluded&&!i.contextOnly);
+    const relevant=items.filter(i=>i.keys.includes(category)&&!i.excluded&&!i.sensitive&&!i.contextOnly);
     const signature=(i)=>{
       const q=i.evidence.quote;
-      if(category==="budget")return [...q.matchAll(/(?:[₹$€£]\s*|\b(?:inr|usd|budget|cost)\s*[:=]?\s*)([0-9][0-9,.]*)/ig)].map(m=>m[1].replace(/,/g,"")).join("|");
-      if(category==="timeline")return (q.match(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2}\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)|\d{4}-\d{2}-\d{2}|\d+\s+(?:days?|weeks?))\b/ig)||[]).map(x=>x.toLowerCase()).join("|");
+      if(category==="budget")return [...q.matchAll(/(?:[₹$€£]\s*|\b(?:rs\.?|inr|usd|budget|cost)\s*(?:is\s*)?[:=]?\s*)([0-9][0-9,]*(?:\.\d+)?)(\s*k\b)?/ig)].map(m=>String(Number(m[1].replace(/,/g,""))*(m[2]?1000:1))).join("|");
+      if(category==="timeline")return (q.match(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2}\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}|\d{4}-\d{2}-\d{2}|\d+\s+(?:days?|weeks?))\b/ig)||[]).map(x=>{const v=x.toLowerCase().trim(),m=v.match(/^(\d{1,2})\s+([a-z]+)$|^([a-z]+)\s+(\d{1,2})$/);return m?(m[2]||m[3]).slice(0,3)+"-"+Number(m[1]||m[4]):v;}).join("|");
       return (q.match(/\b\d+\s+(?:pages?|screens?|features?|revisions?)\b/ig)||[]).map(x=>x.toLowerCase()).join("|");
     };
     const marked=relevant.map(i=>({i,s:signature(i)})).filter(x=>x.s);
-    if(new Set(marked.map(x=>x.s)).size>1){
+    const revisionCue=/\b(?:then|actually|instead|changed to|now)\b/i;
+    const intra=marked.some(x=>revisionCue.test(x.i.value)&&new Set(x.s.split("|")).size>1);
+    if(new Set(marked.map(x=>x.s)).size>1||intra){
       for(const {i} of marked){i.status="unclear";i.reason="More than one "+category+" value appears. Verify which applies or clarify separate milestones.";}
     }
   }
   // Missing decision fields are distinct from fabricated statements.
   const allKeys=new Set(items.flatMap(i=>i.keys));
   for(const f of FIELDS){
-    const supplied=items.some(i=>i.keys.includes(f.key)&&i.status==="confirmed"&&!i.excluded&&(!SCOPE_KEYS.has(f.key)||(!i.contextOnly&&!i.metadataOnly)));
+    const supplied=items.some(i=>i.keys.includes(f.key)&&i.status==="confirmed"&&!i.excluded&&!i.sensitive&&(!SCOPE_KEYS.has(f.key)||(!i.contextOnly&&!i.metadataOnly)));
     if(!supplied){
       items.push({id:"m-"+f.key,status:"missing",category:f.label,keys:[f.key],value:f.question,
         evidence:null,reason:f.why,review:"pending",excluded:false,origin:"local",
@@ -533,20 +558,20 @@ function mergeModelProposals(text,modelItems){
     // Never let AI-generated paraphrases become confirmed automatically.
     result.items.unshift({id:"ai-"+(++accepted),status:"unclear",category:labelFor(keys),keys,
       value:v.value,evidence:{quote:ev.quote,start:ev.start,end:ev.end},reason:"Model suggestion, not verified. Compare the exact quote and decide.",review:"pending",
-      excluded:NEGATION.test(ev.quote)||UNSAFE.test(ev.quote)||surrounding.some(i=>i.excluded),origin:"ai",...roles});
+      excluded:hasExclusion(ev.quote)||INSTRUCTION.test(ev.quote)||surrounding.some(i=>i.excluded),sensitive:isSensitive(ev.quote)||isSensitive(v.value)||surrounding.some(i=>i.sensitive),origin:"ai",...roles});
   }
   return {...result,mode:"ai-assisted",notice:"AI suggestions are unresolved until reviewed. Local evidence/missing checks remain active.",modelAccepted:accepted,modelRejected:rejected};
 }
 function questionsFor(items,{clientSafe=false}={}){
   const qs=[],seen=new Set(),open=items.filter(i=>i.review!=="rejected"&&(i.status==="missing"||i.status==="unclear"||i.review==="pending"));
   const custom=new Map();
-  for(const i of open)if(i.status==="missing"&&i.edited&&i.value.trim()&&!UNSAFE.test(i.value))for(const k of i.keys)custom.set(k,i.value.trim());
+  for(const i of open)if(i.status==="missing"&&i.edited&&i.value.trim()&&!unsafe(i.value))for(const k of i.keys)custom.set(k,i.value.trim());
   const add=(key,question,why,priority)=>{
     if(seen.has(question))return;seen.add(question);
     qs.push({key,question,why,priority,label:PRIORITY_LABELS[priority]});
   };
   for(const i of open){
-    if(UNSAFE.test(i.value)||UNSAFE.test(i.evidence?.quote||"")){
+    if(i.sensitive||unsafe(i.value)||unsafe(i.evidence?.quote||"")){
       add("privacy","Please clarify the requirement without sharing credentials, secrets or instruction-like text.","Avoids forwarding sensitive source material.",1);
       continue;
     }
@@ -566,15 +591,15 @@ function makeBrief(items,sourceText="",{truncated=false}={}){
   const approved=approvedItems(items),open=items.filter(i=>i.review!=="rejected"&&!approved.includes(i));
   const lines=["PROJECT BRIEF — reviewed draft"];
   if(truncated)lines.push("WARNING: Partial review — only the first source segments were analyzed. Split the request and review the remainder before relying on this draft.");
-  if(UNSAFE.test(sourceText)||items.some(i=>UNSAFE.test(i.value)||UNSAFE.test(i.evidence?.quote||"")))lines.push("WARNING: Potential sensitive or instruction-like text may appear in the source appendix. Review and redact before sharing.");
+  if(unsafe(sourceText)||items.some(i=>unsafe(i.value)||unsafe(i.evidence?.quote||"")))lines.push("WARNING: Potential sensitive or instruction-like text may appear in the source appendix. Review and redact before sharing.");
   lines.push("","CONFIRMED REQUIREMENTS");
   const obligations=approved.filter(i=>!i.contextOnly||i.excluded);
   if(!obligations.length)lines.push("No approved requirements yet.");
-  else for(const i of obligations)lines.push("• "+i.value+(i.excluded?" [constraint / exclusion]":""));
+  else for(const i of obligations)lines.push("• "+i.value+(i.sensitive?" [private review]":i.excluded?" [constraint / exclusion]":""));
   const context=approved.filter(i=>i.contextOnly&&!i.excluded);
   if(context.length){lines.push("","CLIENT INPUTS / BACKGROUND");for(const i of context)lines.push("• "+i.value);}
   lines.push("","DELIVERABLES CHECKLIST");
-  const deliverables=approved.filter(i=>!i.excluded&&!i.contextOnly&&!i.metadataOnly&&i.deliverableCandidate!==false&&(i.keys.includes("deliverables")||i.keys.includes("goal")));
+  const deliverables=approved.filter(i=>!i.excluded&&!i.sensitive&&!i.contextOnly&&!i.metadataOnly&&i.deliverableCandidate!==false&&(i.keys.includes("deliverables")||i.keys.includes("goal")));
   if(!deliverables.length)lines.push("No approved deliverables yet.");
   for(const i of deliverables)lines.push("[ ] "+i.value);
   lines.push("","TO BE CONFIRMED");
@@ -594,10 +619,10 @@ function makeBrief(items,sourceText="",{truncated=false}={}){
  * interpretations and safe clarification questions; no raw source appendix
  * or unresolved raw values. User still reviews wording before sending. */
 function makeClientBrief(items,{truncated=false,checkedIds=new Set()}={}){
-  const approved=approvedItems(items),safe=approved.filter(i=>!UNSAFE.test(i.value)&&!UNSAFE.test(i.evidence?.quote||""));
+  const approved=approvedItems(items),safe=approved.filter(i=>!i.sensitive&&!unsafe(i.value)&&!unsafe(i.evidence?.quote||""));
   const obligations=safe.filter(i=>!i.contextOnly||i.excluded);
   const context=safe.filter(i=>i.contextOnly&&!i.excluded);
-  const deliverables=safe.filter(i=>!i.excluded&&!i.contextOnly&&!i.metadataOnly&&i.deliverableCandidate!==false&&(i.keys.includes("deliverables")||i.keys.includes("goal")));
+  const deliverables=safe.filter(i=>!i.excluded&&!i.sensitive&&!i.contextOnly&&!i.metadataOnly&&i.deliverableCandidate!==false&&(i.keys.includes("deliverables")||i.keys.includes("goal")));
   const q=questionsFor(items,{clientSafe:true});
   const lines=["CLIENT BRIEF — proposed scope for review"];
   if(truncated)lines.push("PARTIAL REVIEW: The full request needs further review before a scope agreement.");
@@ -651,6 +676,20 @@ function syncMobileNavigation(){
 }
 function queueNav(){if(!navFrame)navFrame=requestAnimationFrame(syncMobileNavigation);}
 window.addEventListener("scroll",queueNav,{passive:true});window.addEventListener("resize",queueNav);
+// Older browser builds may scroll keyboard focus beneath fixed mobile controls.
+document.addEventListener("focusin",e=>{
+  const target=e.target;
+  if(window.innerWidth>680||!target.closest?.(".panel")||!target.matches(":focus-visible"))return;
+  requestAnimationFrame(()=>{
+    if(document.activeElement!==target)return;
+    const nav=document.querySelector(".mobile-navigation");
+    const action=document.documentElement.classList.contains("mobile-draft-action-visible")?document.querySelector(".mobile-workflow-action"):null;
+    const top=Math.min(window.innerHeight,nav?.getBoundingClientRect().top??innerHeight,action?.getBoundingClientRect().top??innerHeight)-8;
+    const rect=target.getBoundingClientRect();
+    if(rect.bottom>top&&rect.height<top)window.scrollBy({top:rect.bottom-top,behavior:"instant"});
+    else if(rect.top>=top)window.scrollBy({top:rect.top-12,behavior:"instant"});
+  });
+});
 queueNav();
 const samples={
  bakery:"Build a modern website for my bakery with an online menu. I will send the photos. Need it ASAP. No online payments.",
@@ -731,7 +770,10 @@ function editForm(i,card){
   const choices=i.evidence?["confirmed","unclear"]:["missing"];for(const v of choices){const o=el("option",null,v==="confirmed"?"Confirmed by you":v==="unclear"?"Unclear / open":"Missing decision");o.value=v;sel.append(o);}sel.value=i.status;f.append(sl,sel);
   const hint=el("p",null,"Changing the wording is your interpretation. Compare the original source; exclusions remain constraints, not deliverables.");f.append(hint);
   const acts=el("div","item-actions");acts.append(button("Save review","approve",()=>{if(dirty)return;const v=t.value.trim();if(!v){t.focus();return;}i.value=v;i.status=sel.value;i.review=sel.value==="confirmed"?"approved":"pending";i.edited=v!==i.evidence?.quote; // Manual user interpretation retains the original quote.
-    i.excluded=i.excluded||/\b(?:no|not|without|exclude|avoid|never)\b/i.test(v);refresh("Review saved.");}),button("Cancel","reject",()=>{f.remove();card.querySelector(".edit-item")?.focus();}));f.append(acts);card.append(f);
+    const protection=reviewSafety(v,i.evidence?.quote||"");
+    if(i.origin==="ai"&&i.sensitive)protection.sensitive=true;
+    if(i.origin==="ai"&&i.excluded)protection.excluded=true;
+    Object.assign(i,protection);refresh("Review saved.");}),button("Cancel","reject",()=>{f.remove();card.querySelector(".edit-item")?.focus();}));f.append(acts);card.append(f);
   f.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();f.remove();card.querySelector(".edit-item")?.focus();}});t.focus();
 }
 function render(){
@@ -747,7 +789,7 @@ function render(){
     const evidenceLabel=!i.evidence?"No source quote · ask client":i.edited?"Edited interpretation · original quote":i.review==="approved"?"Source quote · human reviewed":i.review==="rejected"?"Source quote · rejected":"Source quote · not approval";
     card.append(el("div","evidence-label"+(!i.evidence?" missing-evidence":""),evidenceLabel));
     if(i.evidence){const q=button("","quote",()=>evidence(i));q.append(el("strong",null,"Show exact source"),document.createTextNode("“"+i.evidence.quote+"”"));card.append(q);}
-    card.append(el("p",null,i.reason)); if(i.contextOnly)card.append(el("p",null,"Context only — excluded from deliverables."));
+    card.append(el("p",null,i.reason)); if(i.contextOnly)card.append(el("p",null,"Context only — excluded from deliverables.")); if(i.sensitive)card.append(el("p",null,"Potential private details — kept out of the client brief and checklist. Redact manually before sharing."));
     const acts=el("div","item-actions");
     if(i.review==="rejected"||i.review==="approved"){acts.append(button("Undo review","undo",()=>{if(dirty)return; i.review="pending";if(i.excluded&&!i.edited)i.status="unclear";refresh("Review undone.");}));if(i.review==="approved")acts.append(button("Edit","edit-item",()=>editForm(i,card)));}
     else {

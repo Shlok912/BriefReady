@@ -7,14 +7,17 @@ explicit human review before appearing under confirmed requirements.
 
 ## Try the product
 
-[Live public demo](https://shlok912.github.io/BriefReady/) — browser-local, no account or model key. This repository snapshot contains v0.2.7; the hosted version may briefly lag during a release. Click Try a sample, Analyze request, trace a source quote, approve an item and Generate draft.
+[Live public demo](https://shlok912.github.io/BriefReady/) — browser-local, no account or model key. This repository snapshot contains v0.2.8; hosted builds may briefly lag during deployment. Click Try a sample, Analyze request, trace a source quote, approve an item and Generate draft.
 
-### What's improved in v0.2.7
+### What's improved in v0.2.8
 
 - Evidence-linked review distinguishes original quotes, human approval, edited interpretation and missing source; tentative and conditional scope stays open.
 - Separate client-facing export and editable internal evidence report. Reviewed constraints and client context never become deliverables.
 - Mobile draft shortcut, one-action review of certain exact exclusions, readable light/dark contrast, keyboard navigation, and clear new-session reset.
 - Reproducible local QA with three synthetic regression suites and real browser flows. No external AI provider or account is needed for the demo.
+- Independent reviewer follow-up: distinguish password-reset features and affirmative idioms from exclusions; flag likely credential values and contact details separately from scope; recognize common Indian currency and month-first date formats; add static CSP and mobile keyboard-focus guard.
+
+The local engine is conservative. A run-on request with mixed goals, vague modifiers or conditions may remain one unclear item instead of being split into multiple candidates. Clarify or review it manually; the app will not silently infer the intended scope. The client preview deliberately omits freeform internal notes.
 
 The client preview is derived from approved items and open questions, not manual report edits. Review and redact all exports before sharing.
 
@@ -56,7 +59,7 @@ No internet or model required. The same file is suitable for static-only hosting
   https://ai.google.dev/gemini-api/docs/models.
 - No Express dependency: the submitted plan intended Node.js + Express; a
   Node HTTP implementation with equivalent endpoints was chosen for this initial
-  offline-compatible build. This change must be disclosed in Round 2.
+  offline-compatible build. This is a disclosed change from the proposed stack.
 
 ## Verify locally
 
@@ -113,9 +116,7 @@ Round 3 commitments carried over from the original plan:
 
 Original Round 1 proposal, research and permitted plan were completed Dec25.
 Implementation started Dec28 after 10:00 IST, inside Round 2. This project
-contains AI-assisted original code with ChatGPT/Anya; independent reviews used Astra 6.2, separate ChatGPT review agents, and the GitHub Copilot Fusion read-only critique. The human participant reviews the work and makes submission decisions. No prior finished app reused. Human participant must personally review
-the functionality and accurately disclose contributions, model usage and
-limitations. No fake development timestamps, interview results or ranking claims.
+contains AI-assisted original code with ChatGPT/Anya; independent reviews used Astra 6.2, separate ChatGPT review agents, and the GitHub Copilot Fusion read-only critique, Gemini, and Claude Sonnet. The human participant reviews the work and makes submission decisions. No prior finished app reused. The optional Gemini feature was only mock-tested; there is no completed human user pilot.
 
 ### Public-demo safeguards
 

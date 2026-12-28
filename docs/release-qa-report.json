@@ -5,116 +5,124 @@
       "name": "browser-prerequisite",
       "status": "PASS",
       "log": "browser-prerequisite.log",
-      "seconds": 2.03
+      "seconds": 2.58
     },
     {
       "name": "unit",
       "status": "PASS",
       "log": "unit.log",
-      "seconds": 0.52
+      "seconds": 0.67
     },
     {
       "name": "precision",
       "status": "PASS",
       "log": "precision.log",
-      "seconds": 0.12
+      "seconds": 0.17
     },
     {
       "name": "omissions",
       "status": "PASS",
       "log": "omissions.log",
-      "seconds": 0.17
+      "seconds": 0.22
     },
     {
       "name": "novel-phrasing",
       "status": "PASS",
       "log": "novel-phrasing.log",
-      "seconds": 0.11
+      "seconds": 0.17
     },
     {
       "name": "browser_smoke",
       "status": "PASS",
       "log": "browser_smoke.log",
-      "seconds": 14.11
+      "seconds": 12.95
     },
     {
       "name": "ux_smoke",
       "status": "PASS",
       "log": "ux_smoke.log",
-      "seconds": 7.38
+      "seconds": 4.56
     },
     {
       "name": "design_smoke",
       "status": "PASS",
       "log": "design_smoke.log",
-      "seconds": 6.74
+      "seconds": 6.18
     },
     {
       "name": "independent_review_smoke",
       "status": "PASS",
       "log": "independent_review_smoke.log",
-      "seconds": 10.82
+      "seconds": 8.66
     },
     {
       "name": "client_export_smoke",
       "status": "PASS",
       "log": "client_export_smoke.log",
-      "seconds": 8.62
+      "seconds": 6.76
     },
     {
       "name": "session_evidence_smoke",
       "status": "PASS",
       "log": "session_evidence_smoke.log",
-      "seconds": 6.24
+      "seconds": 5.87
     },
     {
       "name": "mobile_action_smoke",
       "status": "PASS",
       "log": "mobile_action_smoke.log",
-      "seconds": 4.96
+      "seconds": 5.32
     },
     {
       "name": "accessibility_smoke",
       "status": "PASS",
       "log": "accessibility_smoke.log",
-      "seconds": 7.82
+      "seconds": 5.65
     },
     {
       "name": "novel_ui_smoke",
       "status": "PASS",
       "log": "novel_ui_smoke.log",
-      "seconds": 3.14
+      "seconds": 2.94
     },
     {
       "name": "offline-build",
       "status": "PASS",
       "log": "offline-build.log",
-      "seconds": 0.11
+      "seconds": 0.12
     },
     {
       "name": "offline_smoke",
       "status": "PASS",
       "log": "offline_smoke.log",
-      "seconds": 3.34
+      "seconds": 2.65
+    },
+    {
+      "name": "claude-review-smoke",
+      "status": "PASS",
+      "log": "claude-review-smoke.log",
+      "seconds": 15.84
     }
   ],
   "scope": "Local synthetic acceptance checks; AI provider mocked/disabled, not physical-device or live-provider testing.",
   "node": "v24.24.0",
   "python": "3.12.16",
   "playwright": "1.62.0",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "browser": "custom path",
-  "source_sha256": "78a0e182b29a3473f0d365e470e00225686454c2b30035a0371ebde8a00c0107",
+  "source_sha256": "d9feb36b221ec97e8bb7bc3e890aecc38659e4b9a60025b0923b82ba86f74dba",
   "source_files": {
-    "package.json": "76e3c8a77929fd5e00e9e6d97ab5f88787ee88b33776009489a120c242095317",
+    "package.json": "7ab800ba679eaf117d25ac2db74c7afb7d6e83718f845d23d7c8eac176d61b9e",
     "server.mjs": "87dbfd2e9510a6ee8b3d56292b6f4c0c5c37b63f031fe03070a01994ae729851",
-    "public/app.mjs": "b06d451d1727191e35e9efd063660a98e8364365a10351cb77effa1edee99e53",
-    "public/engine.mjs": "b7ebe74feff6cdb5bf0f544f1a05f2f4efb3fddc391e52a579bde84a8470ee1c",
-    "public/index.html": "7b278e3f0498f694a60b3e73593c1b128a1798ac2b28ec5dc61ebb706219d32d",
-    "public/styles.css": "87140f82bdcc7c49352de38d2f3d530ed3154965a27d90d221107341d7ea7c5a",
+    "public/app.mjs": "104c1c1d5e6aae095f9138a7dbefc9f6b9a62f187f5ee6fee9dd74547b3f76e8",
+    "public/engine.mjs": "3c8dc33ff562d832719436a40eac8866461848a11f1cd967d52550abc424ae02",
+    "public/index.html": "baf120160c3b0bea8729dc114e4840cae5174f788be12a94125822eb1f40401b",
+    "public/styles.css": "00558d97ff59d4ad6f7a78634c2e3b1cfa2e7d11f8874c391b94c4480ed63b2a",
     "tests/accessibility_smoke.py": "8c0beaab71cc73a4497d8c4a9b198f4d675b18e676d4d61a293761e23a213f42",
     "tests/benchmark.mjs": "aa48e292a9e9a4bb182c52d97a6d8b034746bdcade6d7f0c5e75e090a1169919",
     "tests/browser_smoke.py": "7725445999b63555ccb9231daeca9b80be29673db7e7c0df7d11b6a78d4089d7",
+    "tests/claude-review.test.mjs": "a08b169d773b81b45f322ae514569b08727257bb368e33b91bbef4bc681c6ba3",
+    "tests/claude_review_smoke.py": "e16beecd857435d243b02d06a63e2668b82c3e97a20de624b88b071599c0754d",
     "tests/client-export.test.mjs": "571c6a732513c3c630fc42da32ec99d0731697bea868d16c5347a38eb5f4159b",
     "tests/client_export_smoke.py": "6916ca47f30170fb5763d4f7246874d43e433bbb90f1c472192520028626389c",
     "tests/design_smoke.py": "c496c65d2272d44291c719c75c46f53a5475e8151ef37cc4639a1ee030d02060",
@@ -122,7 +130,7 @@
     "tests/exclusion.test.mjs": "656b6de688ecd2523a93f4b48e62004db51a2b3a7a6c6b5a8a4326d62ec2048c",
     "tests/independent-review.test.mjs": "08ec1a51ec947608778a8384b4b863dfc95eec985773606a74ead08eddceb812",
     "tests/independent_review_smoke.py": "7b412aed21ef2b22435d8952994b79b43ebaf3066728f6fd9cdd44a8f38e4f0f",
-    "tests/make_offline.mjs": "c285ddd9f731065b12f7a08ede7eb6851d207d27fe99b18c6989380abcae283c",
+    "tests/make_offline.mjs": "99093c188377b72038d06236060fb87ccae98f49a09113e7c7f6a9229b23db2b",
     "tests/mobile_action_smoke.py": "086c3503c85818ee26c0c1c1e92a8548795cf2fca9ab096ec9a07488bbf58072",
     "tests/novel-benchmark.mjs": "6c0f9167ddb3497dd75a63e06bf3f1b8ec4db5a39c1d3a81394c339c834b7996",
     "tests/novel-fixtures.mjs": "9c77156ee673dca4d46032cdcf29652295f99ae58b57ce69a2e971e25d047f25",
@@ -132,14 +140,14 @@
     "tests/precision-benchmark.mjs": "60396ec7aea6bb58f099ef24f496d7bddd8489f6cbd9d402a199baef4bf437c2",
     "tests/precision-fixtures.mjs": "e84657f69e956504b6daa7b310a047857158ee3a49c0eee7e4a7cd70aa8162d6",
     "tests/precision.test.mjs": "3751259dc6f11186288955ef462ef9d25d193372fd575ea0ba8ac2aa762d15c9",
-    "tests/qa.py": "a04b70d41bae97f83f8dfe907e03bb8d24528d81395633db310ded42f2dd6ecb",
+    "tests/qa.py": "15e7983ca8409048ed036ee0abc67ab82855678578513fc0a9f086c5aaf27591",
     "tests/requirements-qa.txt": "cfa2186c0470feac813f1ac67c71e54a53021ec949026946255874958d245e82",
     "tests/server.test.mjs": "af6c7fd8acdb2da2d71369a771d8c3718c3bbf0f77e8f7b15486129905e35b75",
     "tests/session_evidence_smoke.py": "db7180865aa8b9813c51fa6022e0f288f9f05afb479a7991f9474449941b1d42",
     "tests/ux_smoke.py": "da90f5ce4001525633d7104c1dfbb590120f021019d8bcec64f624af3d0538d1"
   },
-  "git_head": null,
-  "unit_tests_passed": 88,
+  "git_head": "455773441baed1bd8b2d9144bd04fd0c91047470",
+  "unit_tests_passed": 93,
   "precision": {
     "fixtures": 40,
     "labelledPositiveTargets": 26,
@@ -159,7 +167,7 @@
     "expectedCriticalOmissions": 124,
     "detectedCriticalOmissions": 124,
     "omissionRecall": 100,
-    "p95LocalMs": 2.566,
+    "p95LocalMs": 3.602,
     "note": "Synthetic local-only test, authored fixtures. Exact quote matching is syntactic, not semantic proof. Review still required; no live model or user population measurement."
   },
   "novel_phrasing": {
@@ -176,5 +184,5 @@
     "matchingProjections": 24,
     "note": "Synthetic targeted labels authored before changes, simulated unsafe reviewer accepts each stated candidate; not semantic population accuracy or real user impact."
   },
-  "offline_sha256": "2820d64cf8e3384f6af29479c1fe4c99541935ed607f229610c411e29bf5473a"
+  "offline_sha256": "8aee4e2216bb73624ca0804e0b14f0efaad7648e11f52d3b552fefc5ec55f37d"
 }
