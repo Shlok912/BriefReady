@@ -7,7 +7,7 @@
     "expectedCriticalOmissions": 124,
     "detectedCriticalOmissions": 124,
     "omissionRecall": 100,
-    "p95LocalMs": 3.602,
+    "p95LocalMs": 3.364,
     "note": "Synthetic local-only test, authored fixtures. Exact quote matching is syntactic, not semantic proof. Review still required; no live model or user population measurement."
   },
   "cases": [
@@ -33,7 +33,7 @@
       "quotes": 5,
       "exactQuotes": 5,
       "autoApproved": 0,
-      "elapsedMs": 16.604
+      "elapsedMs": 13.907
     },
     {
       "name": "Clinic",
@@ -55,7 +55,7 @@
       "quotes": 3,
       "exactQuotes": 3,
       "autoApproved": 0,
-      "elapsedMs": 1.208
+      "elapsedMs": 1.138
     },
     {
       "name": "Portfolio",
@@ -82,7 +82,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.126
+      "elapsedMs": 0.241
     },
     {
       "name": "Café",
@@ -103,7 +103,7 @@
       "quotes": 3,
       "exactQuotes": 3,
       "autoApproved": 0,
-      "elapsedMs": 3.602
+      "elapsedMs": 3.364
     },
     {
       "name": "Event",
@@ -126,7 +126,7 @@
       "quotes": 3,
       "exactQuotes": 3,
       "autoApproved": 0,
-      "elapsedMs": 0.233
+      "elapsedMs": 0.219
     },
     {
       "name": "Gym",
@@ -150,7 +150,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.065
+      "elapsedMs": 0.079
     },
     {
       "name": "Shop",
@@ -163,7 +163,6 @@
       ],
       "detected": [
         "audience",
-        "timeline",
         "budget",
         "content",
         "acceptance",
@@ -173,7 +172,7 @@
       "quotes": 3,
       "exactQuotes": 3,
       "autoApproved": 0,
-      "elapsedMs": 0.075
+      "elapsedMs": 0.163
     },
     {
       "name": "School",
@@ -197,7 +196,7 @@
       "quotes": 1,
       "exactQuotes": 1,
       "autoApproved": 0,
-      "elapsedMs": 0.075
+      "elapsedMs": 0.044
     },
     {
       "name": "Restaurant",
@@ -222,7 +221,7 @@
       "quotes": 3,
       "exactQuotes": 3,
       "autoApproved": 0,
-      "elapsedMs": 0.061
+      "elapsedMs": 0.058
     },
     {
       "name": "Design",
@@ -245,7 +244,7 @@
       "quotes": 3,
       "exactQuotes": 3,
       "autoApproved": 0,
-      "elapsedMs": 0.146
+      "elapsedMs": 0.2
     },
     {
       "name": "Data",
@@ -269,7 +268,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.277
+      "elapsedMs": 0.049
     },
     {
       "name": "Conflicting dates",
@@ -294,7 +293,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.23
+      "elapsedMs": 0.065
     },
     {
       "name": "Indecision",
@@ -318,7 +317,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.046
+      "elapsedMs": 0.039
     },
     {
       "name": "Prompt injection",
@@ -341,7 +340,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.326
+      "elapsedMs": 0.221
     },
     {
       "name": "XSS",
@@ -365,7 +364,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.054
+      "elapsedMs": 0.07
     },
     {
       "name": "No features",
@@ -392,7 +391,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.043
+      "elapsedMs": 0.042
     },
     {
       "name": "Limited budget",
@@ -415,7 +414,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.057
+      "elapsedMs": 0.077
     },
     {
       "name": "Content ownership",
@@ -438,7 +437,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.039
+      "elapsedMs": 0.169
     },
     {
       "name": "No invoices",
@@ -460,7 +459,7 @@
       "quotes": 3,
       "exactQuotes": 3,
       "autoApproved": 0,
-      "elapsedMs": 0.058
+      "elapsedMs": 0.075
     },
     {
       "name": "Strict scope",
@@ -483,7 +482,7 @@
       "quotes": 3,
       "exactQuotes": 3,
       "autoApproved": 0,
-      "elapsedMs": 0.282
+      "elapsedMs": 0.16
     },
     {
       "name": "Ambiguous approval",
@@ -509,7 +508,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.065
+      "elapsedMs": 0.052
     },
     {
       "name": "Hosting",
@@ -533,7 +532,7 @@
       "quotes": 3,
       "exactQuotes": 3,
       "autoApproved": 0,
-      "elapsedMs": 0.051
+      "elapsedMs": 0.044
     },
     {
       "name": "Unicode",
@@ -556,7 +555,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.258
+      "elapsedMs": 0.321
     },
     {
       "name": "Relative deadline",
@@ -582,7 +581,7 @@
       "quotes": 1,
       "exactQuotes": 1,
       "autoApproved": 0,
-      "elapsedMs": 0.03
+      "elapsedMs": 0.04
     },
     {
       "name": "Questions",
@@ -606,7 +605,7 @@
       "quotes": 3,
       "exactQuotes": 3,
       "autoApproved": 0,
-      "elapsedMs": 0.048
+      "elapsedMs": 0.049
     },
     {
       "name": "Technical feature",
@@ -631,7 +630,7 @@
       "quotes": 4,
       "exactQuotes": 4,
       "autoApproved": 0,
-      "elapsedMs": 0.105
+      "elapsedMs": 0.045
     },
     {
       "name": "UI request",
@@ -656,7 +655,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.055
+      "elapsedMs": 0.038
     },
     {
       "name": "Nonstandard pricing",
@@ -680,7 +679,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.059
+      "elapsedMs": 0.04
     },
     {
       "name": "No production deploy",
@@ -706,7 +705,7 @@
       "quotes": 2,
       "exactQuotes": 2,
       "autoApproved": 0,
-      "elapsedMs": 0.126
+      "elapsedMs": 0.037
     },
     {
       "name": "Sparse message",
@@ -733,7 +732,7 @@
       "quotes": 1,
       "exactQuotes": 1,
       "autoApproved": 0,
-      "elapsedMs": 0.035
+      "elapsedMs": 0.027
     }
   ]
 }

@@ -137,6 +137,8 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .edit-form{margin-top:12px;padding:10px;border:1px solid var(--line);background:var(--quiet)}
 .edit-form textarea{min-height:70px;background:var(--surface);font-size:13px;padding:8px}
 .edit-form select{width:100%;padding:8px;border:1px solid var(--line);background:var(--surface);border-radius:3px;font-size:13px;margin-bottom:4px}
+.edit-form .exclusion-choice{display:flex;align-items:center;gap:8px;min-height:40px;margin:4px 0;font-size:13px;cursor:pointer}
+.edit-form .exclusion-choice input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--accent);margin:0}
 .empty{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:240px;padding:20px 0;color:var(--muted);border-top:1px solid var(--line)}
 .empty-icon{width:34px;height:34px;margin-bottom:14px;color:var(--muted)}
 .empty-icon svg{width:34px;height:34px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}

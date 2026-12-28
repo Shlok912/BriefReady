@@ -126,12 +126,18 @@ function editForm(i,card){
   const f=el("div","edit-form");const lab=el("label",null,"Review interpretation");const t=el("textarea");t.rows=3;t.maxLength=800;t.value=i.value;t.id="edit-"+i.id;lab.htmlFor=t.id;f.append(lab,t);
   const sl=el("label",null,"Status after review"),sel=el("select");sel.id="status-"+i.id;sl.htmlFor=sel.id;
   const choices=i.evidence?["confirmed","unclear"]:["missing"];for(const v of choices){const o=el("option",null,v==="confirmed"?"Confirmed by you":v==="unclear"?"Unclear / open":"Missing decision");o.value=v;sel.append(o);}sel.value=i.status;f.append(sl,sel);
-  const hint=el("p",null,"Changing the wording is your interpretation. Compare the original source; exclusions remain constraints, not deliverables.");f.append(hint);
+  const ex=el("input");ex.type="checkbox";ex.id="scope-exclusion-"+i.id;ex.checked=i.excluded===true;
+  const exLabel=el("label","exclusion-choice");exLabel.htmlFor=ex.id;exLabel.append(ex,document.createTextNode("Exclusion (not a deliverable)"));
+  if(i.evidence&&i.origin==="local")f.append(exLabel);
+  const hint=el("p",null,i.evidence&&i.origin==="local"?"Compare the original source. To correct a mistaken exclusion, rewrite the positive requirement, then uncheck Exclusion. Genuine exclusions stay out of the checklist. Private or instruction-like source is still protected.":"Changing the wording is your interpretation. Compare the original source; source safeguards remain in effect.");f.append(hint);
   const acts=el("div","item-actions");acts.append(button("Save review","approve",()=>{if(dirty)return;const v=t.value.trim();if(!v){t.focus();return;}i.value=v;i.status=sel.value;i.review=sel.value==="confirmed"?"approved":"pending";i.edited=v!==i.evidence?.quote; // Manual user interpretation retains the original quote.
-    const protection=reviewSafety(v,i.evidence?.quote||"");
+    const protection=reviewSafety(v,i.evidence?.quote||"",i.evidence&&i.origin==="local"?{exclusionChoice:ex.checked}:{});
     if(i.origin==="ai"&&i.sensitive)protection.sensitive=true;
     if(i.origin==="ai"&&i.excluded)protection.excluded=true;
-    Object.assign(i,protection);refresh("Review saved.");}),button("Cancel","reject",()=>{f.remove();card.querySelector(".edit-item")?.focus();}));f.append(acts);card.append(f);
+    const keptExclusion=i.evidence&&i.origin==="local"&&!ex.checked&&protection.excluded;
+    if(i.excluded&&!protection.excluded)i.reason="Human-corrected scope interpretation; original wording retained as evidence.";
+    else if(!i.excluded&&protection.excluded)i.reason="Human-reviewed scope boundary; kept outside deliverables.";
+    Object.assign(i,protection);refresh(keptExclusion?"Review saved. Exclusion retained because negative or protected wording remains.":"Review saved.");}),button("Cancel","reject",()=>{f.remove();card.querySelector(".edit-item")?.focus();}));f.append(acts);card.append(f);
   f.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();f.remove();card.querySelector(".edit-item")?.focus();}});t.focus();
 }
 function render(){

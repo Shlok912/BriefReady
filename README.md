@@ -7,19 +7,20 @@ explicit human review before appearing under confirmed requirements.
 
 ## Try the product
 
-[Live public demo](https://shlok912.github.io/BriefReady/) — browser-local, no account or model key. This repository snapshot contains v0.2.8; hosted builds may briefly lag during deployment. Click Try a sample, Analyze request, trace a source quote, approve an item and Generate draft.
+[Live public demo](https://shlok912.github.io/BriefReady/) — browser-local, no account or model key. This repository snapshot contains v0.2.9; hosted builds may briefly lag during deployment. Click Try a sample, Analyze request, trace a source quote, approve an item and Generate draft.
 
-### What's improved in v0.2.8
+### What's improved in v0.2.9
 
 - Evidence-linked review distinguishes original quotes, human approval, edited interpretation and missing source; tentative and conditional scope stays open.
 - Separate client-facing export and editable internal evidence report. Reviewed constraints and client context never become deliverables.
 - Mobile draft shortcut, one-action review of certain exact exclusions, readable light/dark contrast, keyboard navigation, and clear new-session reset.
 - Reproducible local QA with three synthetic regression suites and real browser flows. No external AI provider or account is needed for the demo.
 - Independent reviewer follow-up: distinguish password-reset features and affirmative idioms from exclusions; flag likely credential values and contact details separately from scope; recognize common Indian currency and month-first date formats; add static CSP and mobile keyboard-focus guard.
+- A reviewer can explicitly correct an inferred exclusion by editing to positive wording and unchecking the exclusion control; the original evidence, private content safeguards and genuine negative wording are retained. Ordinal dates normalize together, phone-like contact values receive additional protection, and ordinary password-feature prose remains reviewable.
 
 The local engine is conservative. A run-on request with mixed goals, vague modifiers or conditions may remain one unclear item instead of being split into multiple candidates. Clarify or review it manually; the app will not silently infer the intended scope. The client preview deliberately omits freeform internal notes.
 
-The client preview is derived from approved items and open questions, not manual report edits. Review and redact all exports before sharing.
+The hosted demo uses **Local review**; it does not call a model. The client preview is derived from approved items and open questions, not manual report edits. Review and redact all exports before sharing.
 
 Requires Node.js 20+ (tested on Node.js 24). No npm dependencies or account
 required. In this folder:
@@ -137,4 +138,4 @@ HOST=0.0.0.0 only in a trusted hosting environment behind HTTPS, and use the
 allowlisted server paths rather than exposing the project filesystem.
 
 See [security verification](docs/SECURITY-VERIFICATION.md) for actual checks,
-scope and limitations. The offline file can also serve as a static local-only demo. See [release notes](docs/RELEASE-NOTES-V027.md) for the cumulative improvements and verification scope.
+scope and limitations. The offline file can also serve as a static local-only demo. See [v0.2.9 release notes](docs/RELEASE-NOTES-V029.md) for the reviewer follow-up and verification scope, alongside the earlier release notes.

@@ -11,79 +11,79 @@
       "name": "unit",
       "status": "PASS",
       "log": "unit.log",
-      "seconds": 0.67
+      "seconds": 0.52
     },
     {
       "name": "precision",
       "status": "PASS",
       "log": "precision.log",
-      "seconds": 0.17
+      "seconds": 0.11
     },
     {
       "name": "omissions",
       "status": "PASS",
       "log": "omissions.log",
-      "seconds": 0.22
+      "seconds": 0.12
     },
     {
       "name": "novel-phrasing",
       "status": "PASS",
       "log": "novel-phrasing.log",
-      "seconds": 0.17
+      "seconds": 0.12
     },
     {
       "name": "browser_smoke",
       "status": "PASS",
       "log": "browser_smoke.log",
-      "seconds": 12.95
+      "seconds": 14.3
     },
     {
       "name": "ux_smoke",
       "status": "PASS",
       "log": "ux_smoke.log",
-      "seconds": 4.56
+      "seconds": 5.73
     },
     {
       "name": "design_smoke",
       "status": "PASS",
       "log": "design_smoke.log",
-      "seconds": 6.18
+      "seconds": 5.15
     },
     {
       "name": "independent_review_smoke",
       "status": "PASS",
       "log": "independent_review_smoke.log",
-      "seconds": 8.66
+      "seconds": 7.17
     },
     {
       "name": "client_export_smoke",
       "status": "PASS",
       "log": "client_export_smoke.log",
-      "seconds": 6.76
+      "seconds": 7.59
     },
     {
       "name": "session_evidence_smoke",
       "status": "PASS",
       "log": "session_evidence_smoke.log",
-      "seconds": 5.87
+      "seconds": 6.88
     },
     {
       "name": "mobile_action_smoke",
       "status": "PASS",
       "log": "mobile_action_smoke.log",
-      "seconds": 5.32
+      "seconds": 6.34
     },
     {
       "name": "accessibility_smoke",
       "status": "PASS",
       "log": "accessibility_smoke.log",
-      "seconds": 5.65
+      "seconds": 7.05
     },
     {
       "name": "novel_ui_smoke",
       "status": "PASS",
       "log": "novel_ui_smoke.log",
-      "seconds": 2.94
+      "seconds": 3.63
     },
     {
       "name": "offline-build",
@@ -95,34 +95,34 @@
       "name": "offline_smoke",
       "status": "PASS",
       "log": "offline_smoke.log",
-      "seconds": 2.65
+      "seconds": 3.65
     },
     {
       "name": "claude-review-smoke",
       "status": "PASS",
       "log": "claude-review-smoke.log",
-      "seconds": 15.84
+      "seconds": 25.27
     }
   ],
   "scope": "Local synthetic acceptance checks; AI provider mocked/disabled, not physical-device or live-provider testing.",
   "node": "v24.24.0",
   "python": "3.12.16",
   "playwright": "1.62.0",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "browser": "custom path",
-  "source_sha256": "d9feb36b221ec97e8bb7bc3e890aecc38659e4b9a60025b0923b82ba86f74dba",
+  "source_sha256": "0473289aa8cbcb9b6d71d8e7cce7fe1ad0eb2c26a61ebdb2fc76bfd68ae6ca4e",
   "source_files": {
-    "package.json": "7ab800ba679eaf117d25ac2db74c7afb7d6e83718f845d23d7c8eac176d61b9e",
+    "package.json": "9d9c88fa9985516862e6f771eeb73f7b0af1e09c2d38eca8e5b78e5479d09a26",
     "server.mjs": "87dbfd2e9510a6ee8b3d56292b6f4c0c5c37b63f031fe03070a01994ae729851",
-    "public/app.mjs": "104c1c1d5e6aae095f9138a7dbefc9f6b9a62f187f5ee6fee9dd74547b3f76e8",
-    "public/engine.mjs": "3c8dc33ff562d832719436a40eac8866461848a11f1cd967d52550abc424ae02",
+    "public/app.mjs": "ef96f039cebf3b132c1d53e94bfa0cc18554797095b9e73008ef2e225c44682d",
+    "public/engine.mjs": "6d0aba052da723a41e18caadcf79c76dcd7f406eb0fa4de5d6e573014540949d",
     "public/index.html": "baf120160c3b0bea8729dc114e4840cae5174f788be12a94125822eb1f40401b",
-    "public/styles.css": "00558d97ff59d4ad6f7a78634c2e3b1cfa2e7d11f8874c391b94c4480ed63b2a",
+    "public/styles.css": "8ce6ec213d7b6b399ff05db3f12946e875ad38454077e164f9126ecd41c4e36e",
     "tests/accessibility_smoke.py": "8c0beaab71cc73a4497d8c4a9b198f4d675b18e676d4d61a293761e23a213f42",
     "tests/benchmark.mjs": "aa48e292a9e9a4bb182c52d97a6d8b034746bdcade6d7f0c5e75e090a1169919",
     "tests/browser_smoke.py": "7725445999b63555ccb9231daeca9b80be29673db7e7c0df7d11b6a78d4089d7",
-    "tests/claude-review.test.mjs": "a08b169d773b81b45f322ae514569b08727257bb368e33b91bbef4bc681c6ba3",
-    "tests/claude_review_smoke.py": "e16beecd857435d243b02d06a63e2668b82c3e97a20de624b88b071599c0754d",
+    "tests/claude-review.test.mjs": "b3a6d7af039fbae17c9b060fbc63a036275358afcabf69262cff911409c517fe",
+    "tests/claude_review_smoke.py": "9239a913396b8055fe3d5033ff1a809796e54031a5d323c107abd3faee1650fc",
     "tests/client-export.test.mjs": "571c6a732513c3c630fc42da32ec99d0731697bea868d16c5347a38eb5f4159b",
     "tests/client_export_smoke.py": "6916ca47f30170fb5763d4f7246874d43e433bbb90f1c472192520028626389c",
     "tests/design_smoke.py": "c496c65d2272d44291c719c75c46f53a5475e8151ef37cc4639a1ee030d02060",
@@ -146,8 +146,8 @@
     "tests/session_evidence_smoke.py": "db7180865aa8b9813c51fa6022e0f288f9f05afb479a7991f9474449941b1d42",
     "tests/ux_smoke.py": "da90f5ce4001525633d7104c1dfbb590120f021019d8bcec64f624af3d0538d1"
   },
-  "git_head": "455773441baed1bd8b2d9144bd04fd0c91047470",
-  "unit_tests_passed": 93,
+  "git_head": "de0a3c35ee431dcb66d3552e94d06bd6b8a767d4",
+  "unit_tests_passed": 97,
   "precision": {
     "fixtures": 40,
     "labelledPositiveTargets": 26,
@@ -167,7 +167,7 @@
     "expectedCriticalOmissions": 124,
     "detectedCriticalOmissions": 124,
     "omissionRecall": 100,
-    "p95LocalMs": 3.602,
+    "p95LocalMs": 3.364,
     "note": "Synthetic local-only test, authored fixtures. Exact quote matching is syntactic, not semantic proof. Review still required; no live model or user population measurement."
   },
   "novel_phrasing": {
@@ -184,5 +184,5 @@
     "matchingProjections": 24,
     "note": "Synthetic targeted labels authored before changes, simulated unsafe reviewer accepts each stated candidate; not semantic population accuracy or real user impact."
   },
-  "offline_sha256": "8aee4e2216bb73624ca0804e0b14f0efaad7648e11f52d3b552fefc5ec55f37d"
+  "offline_sha256": "67f420bb24beca5a828b50076866accf5f6de234577d300afaf75bb27a6a3cd2"
 }
