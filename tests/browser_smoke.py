@@ -3,10 +3,10 @@ from pathlib import Path
 import json, os
 OUT=Path(__file__).resolve().parents[1]/"docs"/"screenshots"
 OUT.mkdir(exist_ok=True,parents=True)
-BASE="http://127.0.0.1:3187/"
+BASE=os.environ.get("BRIEFREADY_TEST_URL","http://127.0.0.1:3187/")
 results=[]
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=os.environ.get("BRIEFREADY_CHROMIUM", "/usr/bin/chromium"),headless=True)
+    browser=p.chromium.launch(executable_path=os.environ.get("BRIEFREADY_CHROMIUM"),headless=True)
     for width,height,name in [(1440,900,"desktop"),(390,844,"mobile")]:
         context=browser.new_context(viewport={"width":width,"height":height},permissions=["clipboard-read","clipboard-write"])
         page=context.new_page()

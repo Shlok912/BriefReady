@@ -15,8 +15,8 @@
   <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.7h8.5l5.5 5.5v7.1H5z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M13.5 5.7v5.5H19M8.3 14l2.3 2.2 5-5.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="brandname">BriefReady</span></div></div>
   <div class="top-actions"><span class="live"><i></i><span id="mode-label">Local analysis</span></span><button id="privacy-btn" class="quiet" aria-expanded="false" aria-controls="privacy-info">Privacy</button><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark appearance" aria-pressed="false" title="Switch appearance"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 15.2A8.8 8.8 0 0 1 8.8 4a8.8 8.8 0 1 0 11.2 11.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Dark</span></button><button id="reset" class="secondary compact">New brief</button></div>
 </header>
-<aside id="privacy-info" class="privacy-info" hidden><strong>Private by default.</strong> Your text is held in the current browser session and processed locally unless you explicitly choose optional AI. No account, tracking, durable storage, or automatic client messages. Do not paste client secrets. Review and redact text before sending it to a model provider.</aside>
-<main id="main">
+<aside id="privacy-info" class="privacy-info" hidden><strong>Private by default.</strong> Your text is held in the current browser session and processed locally unless you explicitly choose optional AI. No account, tracking, durable storage, or automatic client messages. New brief clears the current workspace, but does not erase downloaded files, clipboard contents or requests already sent to a provider. Reloading may lose unsaved work. Do not paste client secrets. Review and redact text before sending it to a model provider.</aside>
+<main id="main" tabindex="-1">
   <section class="workspace-bar" aria-label="Current workspace">
     <div class="workspace-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v11H4z"/></svg><span>Workspace</span><span class="slash">/</span><h1>Project brief</h1></div>
     <nav class="steps" aria-label="Workflow"><a href="#request-panel" class="step active" id="step1"><span>1</span><strong>Request</strong></a><span class="connector"></span><a href="#review-panel" class="step" id="step2"><span>2</span><strong>Review</strong></a><span class="connector"></span><a href="#brief-panel" class="step" id="step3"><span>3</span><strong>Draft</strong></a></nav>
@@ -34,7 +34,7 @@
       <button id="analyze" class="primary full"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M3 9h10M3 14h7m3 0 2 2 3-4"/></svg>Analyze request <span>→</span></button>
       <div id="input-status" class="status-msg" role="status" aria-live="polite"></div>
       <div class="source-preview" id="evidence-preview" hidden><div class="preview-title"><strong>Evidence in context</strong><span id="evidence-offset"></span></div><pre id="source-highlight"></pre><button id="return-evidence" class="link-btn" type="button">Back to requirement</button></div>
-      <div class="soft-tip"><span class="tip-icon">i</span><p><strong>Source stays unchanged.</strong> Review suggested interpretations against the original. No client data is saved.</p></div>
+      <div class="soft-tip"><span class="tip-icon">i</span><p><strong>Source stays unchanged.</strong> Review suggested interpretations against the original. Work stays in this session; download before closing if needed.</p></div>
     </section>
     <section class="panel review-panel" id="review-panel" aria-labelledby="review-title">
       <div class="panel-header"><div><h2 id="review-title" tabindex="-1">Requirements</h2><span class="section-kicker">Review the evidence before approving</span></div></div>
@@ -44,7 +44,7 @@
       <div id="dirty-notice" class="dirty-notice" hidden><strong>Source changed</strong><p>Your previous review is preserved. Analyze the new text or restore the reviewed source to continue.</p><button id="restore-source" class="secondary" type="button">Restore reviewed source</button></div>
       <div id="review-feedback" class="visually-hidden" role="status" aria-live="polite"></div>
       <div id="review-empty" class="empty"><div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="7" width="28" height="34" rx="4"/><path d="M17 17h14M17 24h14M17 31h8"/><circle cx="35" cy="34" r="8"/><path d="m40 39 5 5"/></svg></div><h3>No requirements yet</h3><p>Paste a request and select Analyze request. The review list will appear here.</p></div>
-      <div id="review-toolbar" class="review-toolbar" hidden><div class="progress-line"><span id="review-progress">0 reviewed</span><span id="progress-fraction">0 / 0</span></div><progress id="review-meter" value="0" max="1" aria-label="Reviewed requirements"></progress><span class="review-hint">Review one item at a time. Open decisions can remain unresolved.</span></div>
+      <div id="review-toolbar" class="review-toolbar" hidden><div class="progress-line"><span id="review-progress">0 reviewed</span><span id="progress-fraction">0 / 0</span></div><progress id="review-meter" value="0" max="1" aria-label="Reviewed requirements"></progress><span class="review-hint">Quotes show what was written, not what is agreed. Approve each item yourself; missing decisions have no source quote.</span></div>
       <div id="items" class="items"></div>
     </section>
     <section class="panel brief-panel" id="brief-panel" aria-labelledby="brief-title">
@@ -55,18 +55,20 @@
         <div id="brief-summary" class="brief-summary"></div>
         <button class="primary full" id="generate">Generate draft <span>→</span></button>
         <div id="output-area" hidden>
-          <div class="document-editor"><div class="document-meta"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v4h4M8 10h5M8 13h5"/></svg> Draft document</span><small>Editable · plain text</small></div><label for="draft" class="visually-hidden">Editable brief</label><textarea id="draft" rows="12" spellcheck="false"></textarea>
-          <div class="output-actions"><button id="copy-brief" class="secondary">Copy brief</button><button id="download" class="secondary">Download .txt</button></div></div>
+          <div class="document-editor"><div class="document-meta"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v4h4M8 10h5M8 13h5"/></svg> Internal evidence report</span><small>Editable · full source</small></div><label for="draft" class="visually-hidden">Editable brief</label><textarea id="draft" rows="12" spellcheck="false"></textarea>
+          <div class="output-actions"><button id="copy-brief" class="secondary">Copy brief</button><button id="download" class="secondary">Download .txt</button></div>
+          <details id="client-export" class="client-export"><summary>Preview client brief</summary><p>Sharing version includes reviewed scope and open questions, not the raw request or evidence appendix. It is generated from the reviewed items, not your manual internal draft edits. Check and redact before sharing.</p><label for="client-draft" class="visually-hidden">Client brief preview</label><textarea id="client-draft" rows="10" readonly spellcheck="false"></textarea><div class="output-actions"><button id="copy-client" class="secondary">Copy client brief</button><button id="download-client" class="secondary">Download client .txt</button></div></details></div>
           <aside class="draft-support" aria-label="Draft reference"><div class="output-block"><header><h3>Deliverables</h3><span id="deliverable-count">0/0</span></header><div id="checklist"></div></div>
           <div class="output-block"><header><h3>Ask the client</h3><button id="copy-questions" class="link-btn">Copy questions</button></header><ol id="questions"></ol></div></aside>
         </div>
       </div>
       <div id="output-status" class="status-msg" role="status" aria-live="polite"></div>
-      <div class="soft-tip accent-tip"><span class="tip-icon">✓</span><p><strong>Human-reviewed.</strong> The draft is not an estimate or contract. Missing details remain open.</p></div>
+      <div class="soft-tip accent-tip"><span class="tip-icon">✓</span><p><strong>Human review required.</strong> The full brief contains the original request and evidence. Review and redact it before sharing; missing details remain open.</p></div>
     </section>
   </div>
   <footer><span>BriefReady · Team Vortex · HackTheFuture Round 2</span><span>Local session · No sign-in required</span></footer>
 </main>
+<div class="mobile-workflow-action"><button id="mobile-draft-action" class="primary full" type="button" hidden disabled>Create draft</button></div>
 <nav class="mobile-navigation" aria-label="Workspace sections">
   <a href="#request-panel" data-mobile-step="1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v12H9l-4 4V4Zm4 5h6m-6 3h4"/></svg><span>Request</span></a>
   <a href="#review-panel" data-mobile-step="2"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h5m-5 3 1.5 1.5L14 14"/></svg><span>Review</span></a>

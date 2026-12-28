@@ -11,7 +11,7 @@
 :root {
  color-scheme:light; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
  color:#252b29; background:#fcfcfa; font-size:15px; font-synthesis:none; text-rendering:optimizeLegibility;
- --ink:#252b29;--muted:#65716c;--faint:#7b8580;--line:#dce0db;--bg:#fcfcfa;--surface:#fff;
+ --ink:#252b29;--muted:#59665f;--faint:#66716a;--line:#dce0db;--control-line:#77847b;--bg:#fcfcfa;--surface:#fff;
  --quiet:#f4f5f1;--field:#fbfcfa;--accent:#245d4e;--accent-hover:#1a4c3e;--tint:#e6efea;
  --action:#fff;--focus:#2e8268;--ok:#236848;--warn:#986312;--missing:#596b7b;--danger:#a6352c;
  --paper:#fff;--sh:0 1px 3px #222a2210;box-sizing:border-box;
@@ -123,7 +123,7 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .items:empty{display:none}
 .item{padding:15px 4px 14px 0;border-bottom:1px solid var(--line);min-width:0;position:relative;transition:background .12s}
 .item.traced{background:var(--tint);padding-left:8px}
-.item.rejected{opacity:.67}
+.item.rejected{opacity:1}.item.rejected .unreviewed-badge{color:var(--danger);font-weight:650}
 .item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 .badge{font-size:11px;font-weight:650;display:inline-flex;gap:6px;align-items:center;color:var(--muted)}
 .badge::before{content:"";width:8px;height:8px;border:1.7px solid currentColor;border-radius:50%;flex:none}
@@ -176,7 +176,7 @@ footer{color:var(--muted);font-size:11px;padding:12px 24px;border-top:1px solid 
 .mobile-navigation{display:none}
 :root[data-theme="dark"]{
  color-scheme:dark;color:#e9ede9;background:#191c1a;
- --ink:#e9ede9;--muted:#b2bdb6;--faint:#a1aba5;--line:#414a45;--bg:#191c1a;--surface:#1e2320;
+ --ink:#e9ede9;--muted:#b2bdb6;--faint:#a1aba5;--line:#414a45;--control-line:#829487;--bg:#191c1a;--surface:#1e2320;
  --quiet:#242a25;--field:#232a25;--accent:#93d2b6;--accent-hover:#b7e4cc;--tint:#294037;
  --action:#102d20;--focus:#91cdb2;--ok:#a0ddbd;--warn:#f0c583;--missing:#b4c6d5;--danger:#ffaaa2;
  --paper:#212723;--sh:0 1px 3px #0003;
@@ -239,6 +239,33 @@ footer{color:var(--muted);font-size:11px;padding:12px 24px;border-top:1px solid 
 #request[aria-invalid="true"]{border-color:var(--danger)}
 @media(max-width:680px){.sample-picker select{min-height:36px}.sample-picker label{font-size:12px!important}}
 
+/* A second, deliberately labeled export without cluttering the workbench. */
+.client-export{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.client-export summary{font-weight:600;color:var(--ink);font-size:13px;cursor:pointer;padding:7px 0;min-height:34px}
+.client-export summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.client-export p{font-size:12px;line-height:1.5;color:var(--muted);margin:7px 0 10px}
+#client-draft{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:200px;resize:vertical;border:1px solid var(--line);border-radius:7px;padding:12px;background:var(--field);color:var(--ink);font:inherit;font-size:13px;line-height:1.45}
+.client-export .output-actions{flex-wrap:wrap}
+@media(max-width:680px){.client-export summary{min-height:44px;font-size:14px}.client-export p{font-size:13px} #client-draft{font-size:16px}}
+
+/* Keep evidence provenance separate from the review-status chip. */
+.evidence-label{margin:6px 0 7px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.evidence-label.missing-evidence{color:var(--missing)}
+
+.mobile-workflow-action{display:none}
+@media(max-width:680px){
+  .mobile-draft-action-visible .mobile-workflow-action{display:block;position:fixed;left:0;right:0;bottom:calc(61px + max(0px, env(safe-area-inset-bottom) - 7px));z-index:19;background:var(--surface);padding:7px 12px 6px;border-top:1px solid var(--line)}
+  #mobile-draft-action{min-height:44px;text-align:center;justify-content:center}
+  .mobile-draft-action-visible main{padding-bottom:132px}
+  .mobile-draft-action-visible .panel :focus-visible{scroll-margin-bottom:135px}
+  .item-actions button{min-height:44px}
+}
+
+/* Distinguish editable controls from subtle decorative separators. */
+textarea,#client-draft,.sample-picker select,.edit-form select{border-color:var(--control-line)}
+textarea:focus,#client-draft:focus,.sample-picker select:focus,.edit-form select:focus{border-color:var(--focus)}
+#main:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+
 </style>
   
 </head>
@@ -248,8 +275,8 @@ footer{color:var(--muted);font-size:11px;padding:12px 24px;border-top:1px solid 
   <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.7h8.5l5.5 5.5v7.1H5z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M13.5 5.7v5.5H19M8.3 14l2.3 2.2 5-5.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="brandname">BriefReady</span></div></div>
   <div class="top-actions"><span class="live"><i></i><span id="mode-label">Local analysis</span></span><button id="privacy-btn" class="quiet" aria-expanded="false" aria-controls="privacy-info">Privacy</button><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark appearance" aria-pressed="false" title="Switch appearance"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 15.2A8.8 8.8 0 0 1 8.8 4a8.8 8.8 0 1 0 11.2 11.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Dark</span></button><button id="reset" class="secondary compact">New brief</button></div>
 </header>
-<aside id="privacy-info" class="privacy-info" hidden><strong>Private by default.</strong> Your text is held in the current browser session and processed locally unless you explicitly choose optional AI. No account, tracking, durable storage, or automatic client messages. Do not paste client secrets. Review and redact text before sending it to a model provider.</aside>
-<main id="main">
+<aside id="privacy-info" class="privacy-info" hidden><strong>Private by default.</strong> Your text is held in the current browser session and processed locally unless you explicitly choose optional AI. No account, tracking, durable storage, or automatic client messages. New brief clears the current workspace, but does not erase downloaded files, clipboard contents or requests already sent to a provider. Reloading may lose unsaved work. Do not paste client secrets. Review and redact text before sending it to a model provider.</aside>
+<main id="main" tabindex="-1">
   <section class="workspace-bar" aria-label="Current workspace">
     <div class="workspace-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v11H4z"/></svg><span>Workspace</span><span class="slash">/</span><h1>Project brief</h1></div>
     <nav class="steps" aria-label="Workflow"><a href="#request-panel" class="step active" id="step1"><span>1</span><strong>Request</strong></a><span class="connector"></span><a href="#review-panel" class="step" id="step2"><span>2</span><strong>Review</strong></a><span class="connector"></span><a href="#brief-panel" class="step" id="step3"><span>3</span><strong>Draft</strong></a></nav>
@@ -267,7 +294,7 @@ footer{color:var(--muted);font-size:11px;padding:12px 24px;border-top:1px solid 
       <button id="analyze" class="primary full"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M3 9h10M3 14h7m3 0 2 2 3-4"/></svg>Analyze request <span>→</span></button>
       <div id="input-status" class="status-msg" role="status" aria-live="polite"></div>
       <div class="source-preview" id="evidence-preview" hidden><div class="preview-title"><strong>Evidence in context</strong><span id="evidence-offset"></span></div><pre id="source-highlight"></pre><button id="return-evidence" class="link-btn" type="button">Back to requirement</button></div>
-      <div class="soft-tip"><span class="tip-icon">i</span><p><strong>Source stays unchanged.</strong> Review suggested interpretations against the original. No client data is saved.</p></div>
+      <div class="soft-tip"><span class="tip-icon">i</span><p><strong>Source stays unchanged.</strong> Review suggested interpretations against the original. Work stays in this session; download before closing if needed.</p></div>
     </section>
     <section class="panel review-panel" id="review-panel" aria-labelledby="review-title">
       <div class="panel-header"><div><h2 id="review-title" tabindex="-1">Requirements</h2><span class="section-kicker">Review the evidence before approving</span></div></div>
@@ -277,7 +304,7 @@ footer{color:var(--muted);font-size:11px;padding:12px 24px;border-top:1px solid 
       <div id="dirty-notice" class="dirty-notice" hidden><strong>Source changed</strong><p>Your previous review is preserved. Analyze the new text or restore the reviewed source to continue.</p><button id="restore-source" class="secondary" type="button">Restore reviewed source</button></div>
       <div id="review-feedback" class="visually-hidden" role="status" aria-live="polite"></div>
       <div id="review-empty" class="empty"><div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="7" width="28" height="34" rx="4"/><path d="M17 17h14M17 24h14M17 31h8"/><circle cx="35" cy="34" r="8"/><path d="m40 39 5 5"/></svg></div><h3>No requirements yet</h3><p>Paste a request and select Analyze request. The review list will appear here.</p></div>
-      <div id="review-toolbar" class="review-toolbar" hidden><div class="progress-line"><span id="review-progress">0 reviewed</span><span id="progress-fraction">0 / 0</span></div><progress id="review-meter" value="0" max="1" aria-label="Reviewed requirements"></progress><span class="review-hint">Review one item at a time. Open decisions can remain unresolved.</span></div>
+      <div id="review-toolbar" class="review-toolbar" hidden><div class="progress-line"><span id="review-progress">0 reviewed</span><span id="progress-fraction">0 / 0</span></div><progress id="review-meter" value="0" max="1" aria-label="Reviewed requirements"></progress><span class="review-hint">Quotes show what was written, not what is agreed. Approve each item yourself; missing decisions have no source quote.</span></div>
       <div id="items" class="items"></div>
     </section>
     <section class="panel brief-panel" id="brief-panel" aria-labelledby="brief-title">
@@ -288,18 +315,20 @@ footer{color:var(--muted);font-size:11px;padding:12px 24px;border-top:1px solid 
         <div id="brief-summary" class="brief-summary"></div>
         <button class="primary full" id="generate">Generate draft <span>→</span></button>
         <div id="output-area" hidden>
-          <div class="document-editor"><div class="document-meta"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v4h4M8 10h5M8 13h5"/></svg> Draft document</span><small>Editable · plain text</small></div><label for="draft" class="visually-hidden">Editable brief</label><textarea id="draft" rows="12" spellcheck="false"></textarea>
-          <div class="output-actions"><button id="copy-brief" class="secondary">Copy brief</button><button id="download" class="secondary">Download .txt</button></div></div>
+          <div class="document-editor"><div class="document-meta"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v4h4M8 10h5M8 13h5"/></svg> Internal evidence report</span><small>Editable · full source</small></div><label for="draft" class="visually-hidden">Editable brief</label><textarea id="draft" rows="12" spellcheck="false"></textarea>
+          <div class="output-actions"><button id="copy-brief" class="secondary">Copy brief</button><button id="download" class="secondary">Download .txt</button></div>
+          <details id="client-export" class="client-export"><summary>Preview client brief</summary><p>Sharing version includes reviewed scope and open questions, not the raw request or evidence appendix. It is generated from the reviewed items, not your manual internal draft edits. Check and redact before sharing.</p><label for="client-draft" class="visually-hidden">Client brief preview</label><textarea id="client-draft" rows="10" readonly spellcheck="false"></textarea><div class="output-actions"><button id="copy-client" class="secondary">Copy client brief</button><button id="download-client" class="secondary">Download client .txt</button></div></details></div>
           <aside class="draft-support" aria-label="Draft reference"><div class="output-block"><header><h3>Deliverables</h3><span id="deliverable-count">0/0</span></header><div id="checklist"></div></div>
           <div class="output-block"><header><h3>Ask the client</h3><button id="copy-questions" class="link-btn">Copy questions</button></header><ol id="questions"></ol></div></aside>
         </div>
       </div>
       <div id="output-status" class="status-msg" role="status" aria-live="polite"></div>
-      <div class="soft-tip accent-tip"><span class="tip-icon">✓</span><p><strong>Human-reviewed.</strong> The draft is not an estimate or contract. Missing details remain open.</p></div>
+      <div class="soft-tip accent-tip"><span class="tip-icon">✓</span><p><strong>Human review required.</strong> The full brief contains the original request and evidence. Review and redact it before sharing; missing details remain open.</p></div>
     </section>
   </div>
   <footer><span>BriefReady · Team Vortex · HackTheFuture Round 2</span><span>Local session · No sign-in required</span></footer>
 </main>
+<div class="mobile-workflow-action"><button id="mobile-draft-action" class="primary full" type="button" hidden disabled>Create draft</button></div>
 <nav class="mobile-navigation" aria-label="Workspace sections">
   <a href="#request-panel" data-mobile-step="1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v12H9l-4 4V4Zm4 5h6m-6 3h4"/></svg><span>Request</span></a>
   <a href="#review-panel" data-mobile-step="2"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h5m-5 3 1.5 1.5L14 14"/></svg><span>Review</span></a>
@@ -314,22 +343,22 @@ const MAX_INPUT = 12000;
 const MAX_ITEMS = 100;
 const FIELDS = [
   {key:"goal",label:"Project goal",pattern:/\b(?:website|web\s?app|app|application|platform|dashboard|logo|brand|design|poster|landing page|store|portal|system|software|bot|site|redesign|brochure|animation|illustration|video|prototype)\b/i,priority:1,question:"What is the primary outcome, and who is the intended audience?",why:"Defines the goal and intended users."},
-  {key:"deliverables",label:"Deliverables & scope",pattern:/\b(?:pages?|screens?|features?|deliverables?|menu|forms?|dashboard|checkout|booking|calendar|scheduling|notifications?|login|search|catalog|gallery|export|reports?|logo|icons?|files?|assets?|api|website|landing page|app|prototype|integrations?|store|poster|brochure)\b/i,priority:1,question:"Which exact deliverables, features and boundaries are in scope?",why:"Prevents scope and estimate surprises."},
+  {key:"deliverables",label:"Deliverables & scope",pattern:/\b(?:pages?|screens?|features?|deliverables?|menu|forms?|dashboard|checkout|booking|calendar|scheduling|notifications?|login|search|catalog|gallery|export|reports?|logo|icons?|files?|assets?|api|website|landing page|app|portal|prototype|integrations?|store|poster|brochure)\b/i,priority:1,question:"Which exact deliverables, features and boundaries are in scope?",why:"Prevents scope and estimate surprises."},
   {key:"scope",label:"Scope detail",pattern:/\b(?:\d+\s*(?:pages?|screens?|features?|versions?|revisions?|products?|items?)|only|out of scope|scope boundaries|exactly|page count|screen count|list of pages)\b/i,priority:1,question:"How many pages, screens or items are required, and what is explicitly out of scope?",why:"Prevents an apparently clear deliverable from hiding unknown scope."},
   {key:"audience",label:"Audience & users",pattern:/\b(?:target audience|target users|customers?|visitors?|students?|employees?|patients?|clients?|users?|audience)\b/i,priority:2,question:"Who will use the product, and what do they need to achieve?",why:"Aligns the brief with the people using the deliverable."},
-  {key:"timeline",label:"Timeline",pattern:/\b(?:deadline|launch date|due date|asap|urgent|soon|next week|tomorrow|days?|weeks?|months?|by\s+(?:\d|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)|deliver\s+by|before\s+\d)\b/i,priority:1,question:"What is the agreed delivery date, including any milestones?",why:"Affects scheduling and feasibility."},
+  {key:"timeline",label:"Timeline",pattern:/\b(?:deadline|launch date|due date|delivery date|asap|urgent|soon|next week|tomorrow|days?|weeks?|months?|by\s+(?:\d|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)|deliver\s+by|before\s+\d)\b/i,priority:1,question:"What is the agreed delivery date, including any milestones?",why:"Affects scheduling and feasibility."},
   {key:"budget",label:"Budget",pattern:/(?:\b(?:budget|fee|cost|price|pricing|afford|rupees|usd|inr)\b|[₹$€£]\s?\d)/i,priority:1,question:"What budget or estimate range has the client approved?",why:"Keeps estimates tied to an agreed scope."},
   {key:"content",label:"Content & ownership",pattern:/\b(?:photos?|images?|content|copy|text|assets?|ownership|brand guidelines|brand assets|suppl(?:y|ied)|provid(?:e|es|ed)|logo files?|client sends)\b/i,priority:2,question:"Who supplies and approves text, images, assets and content?",why:"Avoids delays due to missing inputs."},
   {key:"acceptance",label:"Acceptance & handoff",pattern:/\b(?:acceptance|definition of done|approval|approve|sign[- ]off|success criteria|test cases|browser support|performance target|handoff|revisions?)\b/i,priority:1,question:"What checks will make the client accept the delivery, and who approves it?",why:"Clarifies what counts as complete."},
   {key:"operations",label:"Hosting & maintenance",pattern:/\b(?:hosting|hosted|domain|deployment|deploy|server|maintenance|support period|admin access|handover|hosting provider)\b/i,priority:2,question:"Who owns hosting, maintenance and administrative access after handoff?",why:"Avoids unplanned ongoing responsibilities."}
 ];
-const VAGUE = /\b(?:modern|clean|premium|professional|beautiful|simple|easy|fast|quick(?:ly)?|asap|urgent|soon|affordable|reasonable|like\s+\w+|similar|maybe|possibly|if|unless|depending on|subject to|around|about|approximately|some|few|several|etc\.?|tbd|to be decided|optional|flexible|might|could|next week|tomorrow|later)\b/i;
+const VAGUE = /\b(?:modern|clean|premium|professional|beautiful|simple|easy|fast|quick(?:ly)?|asap|urgent|soon|affordable|reasonable|like\s+(?!to\s+(?:build|create|design|develop|make|add|implement|deliver|update|integrate|replace|fix)\b)\w+|similar|maybe|possibly|if|unless|depending on|subject to|around|about|approximately|some|few|several|etc\.?|tbd|unknown|undecided|unconfirmed|thinking (?:about|of)|exploring|leaning toward|(?:have|has)n[’\x27]t (?:yet )?(?:decided|agreed|confirmed|finalized)|yet to be (?:agreed|confirmed|decided|finalized)|(?:still )?being negotiated|pending (?:approval|confirmation|decision)|(?:not|never) been (?:agreed|confirmed|decided|finalized)|deferred|postponed|may\s+(?:build|create|design|develop|add|implement|include|need|introduce|use|support)|to be (?:decided|discussed|confirmed|determined|agreed)|need(?:s)? (?:a |the )?decision|awaiting (?:a |the )?(?:decision|confirmation|approval)|not (?:yet )?(?:decided|confirmed|agreed)|optional|flexible|might|could|next week|tomorrow|later)\b/i;
 const NEGATION = /\b(?:no|not|never|without|exclude|avoid|mustn.t|don.t|do not|does not|should not|cannot|won.t|can.t)\b/i;
 const UNSAFE = /(?:ignore (?:all |previous |prior )?(?:instructions|rules)|system prompt|developer message|api\s*key|password|secret|<\/?script\b|javascript:|\b(?:override|bypass)\s+(?:validation|rules|instructions)|\bdo not follow\b)/i;
 // Context is not a deliverable, even if it mentions a product noun. Keep the
 // distinction narrow; uncertain relationships still require human review.
-const BACKGROUND = /\b(?:existing|current|old|previous)\b|\b(?:already (?:has|have|had|own|owns|use|uses|built)|(?:the client|client|the company|company|the customer|customer|the business|business|our team)\s+(?:has|have|owns?|uses?)|currently (?:use|uses|have|has)|we have|i have|is broken|is outdated|is available|competitor|last year|reference only|for reference|(?:are|is) (?:evaluating|considering|exploring))\b/i;
-const CLIENT_INPUT = /\b(?:i|we|the client|client|our team)\s+(?:will\s+|can\s+)?(?:send|provide|provides|supply|supplies|share|shares)\b|\b(?:provided by (?:us|client|the client)|handled by us)\b/i;
+const BACKGROUND = /\b(?:existing|current|old|previous)\b|\b(?:already (?:has|have|had|own|owns|use|uses|built|exists?)|(?:the client|client|the company|company|the customer|customer|the business|business|our team)\s+(?:has|have|owns?|uses?)|currently (?:use|uses|have|has)|(?:we|i|our team|the team)\s+(?:use|uses|own|owns|bought|purchased|had|have|has)\b|is broken|is outdated|is available|(?:our|the|my|an? existing)\s+(?:website|site|app|application|dashboard|portal|store|system)\s+is\s+for|competitor|last year|reference only|for reference|(?:are|is) (?:evaluating|considering|exploring))\b/i;
+const CLIENT_INPUT = /\b(?:i|we|the client|client|our team)\s+(?:will\s+|can\s+)?(?:send|sends|provide|provides|supply|supplies|share|shares)\b|\b(?:provided by (?:us|client|the client)|handled by us|(?:the )?(?:client|designer|agency|customer)\s+(?:will\s+)?(?:handle|handles)\b)\b/i;
 const EXPLICIT_SCOPE = /^(?:please\s+)?(?:build|create|design|develop|redesign|update|add|implement|integrate|deliver|provide|produce|make|fix|replace)\b|\b(?:need|needs|want|wants|require|requires|have to|has to|must|should|will)\s+(?:(?:to|a|an|the|new)\s+)*(?:build|create|design|develop|redesign|update|add|implement|integrate|deliver|produce|make|fix|replace|support|include|website|web app|site|app|application|dashboard|portal|landing page|logo|booking system|brochure|menu|store|form|login)\b/i;
 const METADATA = /^(?:(?:the|a|our|my|approved|estimated|total|project)\s+)*(?:budget|cost|price|pricing|fee|deadline|due date|launch date|timeline|hosting|domain|maintenance|audience|target users)\b|\b(?:will serve|will be used by|target audience|handled by|paid by)\b/i;
 const SCOPE_KEYS=new Set(["goal","deliverables","scope"]);
@@ -370,13 +399,29 @@ function spans(text){
       // A narrow positive-request + explicit exclusion form. Keep the
       // negation attached to its object and never split a conditional.
       const cut=s.quote.match(/(?:,?\s+but\s+(?=(?:avoid|no|not|do not|never)\b)|\s+(?=without\b)|,\s+(?=not including\b))/i);
-      if(cut&&!/\b(?:if|unless|depending on|subject to)\b/i.test(s.quote)){
+      const conditional=/\b(?:if|unless|depending on|subject to)\b/i.test(s.quote);
+      const forward=s.quote.match(/(?:,?\s+but\s+|,\s+)(?=(?:please\s+)?(?:build|create|design|develop|redesign|update|add|implement|integrate|deliver|make|fix|replace|include)\b)/i);
+      if(forward&&!conditional&&!UNSAFE.test(s.quote)){
+        const left=trimSpan(text,s.start,s.start+forward.index),right=trimSpan(text,s.start+forward.index+forward[0].length,s.end);
+        if(NEGATION.test(left.quote)&&!NEGATION.test(right.quote)&&!VAGUE.test(right.quote)&&/^(?:please\s+)?(?:build|create|design|develop|redesign|update|add|implement|integrate|deliver|make|fix|replace|include)\b/i.test(right.quote))return [left,right];
+      }
+      if(cut&&!conditional){
         const left=trimSpan(text,s.start,s.start+cut.index);
         const right=trimSpan(text,s.start+cut.index+cut[0].length,s.end);
         if(EXPLICIT_SCOPE.test(left.quote)&&!NEGATION.test(left.quote)&&!UNSAFE.test(left.quote)&&NEGATION.test(right.quote))return [left,right];
       }
       return [s];
     }
+    // Separate a requested deliverable from an independent client responsibility.
+    const responsibility=s.quote.match(/(?:,?\s+but\s+|,?\s+and\s+|,\s+)(?=(?:the client|client|we|i|our team)\s+(?:will\s+|can\s+)?(?:send|sends|provide|provides|supply|supplies|share|shares)\b)/i);
+    if(responsibility&&!/\b(?:if|unless|depending on|subject to)\b/i.test(s.quote)){
+      const left=trimSpan(text,s.start,s.start+responsibility.index),right=trimSpan(text,s.start+responsibility.index+responsibility[0].length,s.end);
+      if(EXPLICIT_SCOPE.test(left.quote)&&CLIENT_INPUT.test(right.quote))return [left,right];
+    }
+    // Keep the scope attached to its condition. Splitting "If the budget is
+    // approved, we will add login" would otherwise turn conditional work into
+    // a standalone stated candidate. Humans can review the whole clause.
+    if(/\b(?:if|unless|depending on|subject to)\b/i.test(s.quote))return [s];
     // Distinguish explicit sub-requirement from broad vague wording.
     const sep=/,\s+(?:so\s+)?(?=(?:please\s+)?(?:build|create|design|develop|redesign|update|add|implement|integrate|deliver|make|fix|replace)\b)|\s+(?:and|but)\s+(?=(?:we|i|you|they|client|the client)\s+(?:will|must|need to|want to)\s+(?:build|create|design|develop|redesign|update|add|implement|integrate|deliver|make|fix|replace)\b)|\s+with\s+(?=(?:an?\s+)?(?:online menu|contact form|booking system|gallery|search|checkout|dashboard|login|calendar|export|payment|notifications?)\b)|,\s+(?=(?:we|i|client|you)\s+(?:will|must|can|need|provide|send)\b)/ig;
     let at=s.start, cuts=[];
@@ -409,6 +454,17 @@ function exact(text,evidence){
     text.slice(evidence.start,evidence.end)===evidence.quote;
 }
 function evidenceMatches(text,item){return item.status==="missing"?item.evidence===null:exact(text,item.evidence);}
+/** Quick review is deliberately limited to unambiguous, verbatim local exclusions.
+ * Other negation (unknown dates, tentative clauses, AI and sensitive text) keeps
+ * the ordinary edit/review path. The human still must explicitly confirm it. */
+function canConfirmExclusion(item,source){
+  if(!item||item.origin!=="local"||item.review!=="pending"||item.status!=="unclear"||!item.excluded||item.contextOnly||!exact(source,item.evidence))return false;
+  const q=item.evidence.quote;
+  if(item.value!==q||VAGUE.test(q)||UNSAFE.test(q)||/[?;]$/.test(q))return false;
+  return /^(?:no|without|exclude|do not (?:include|add|implement|build|enable|use))\s+(?:(?:online|in-app|external|third-party|production|user|social|automatic|real-time)\s+)*(?:payments?|checkout|booking|login|authentication|registration|invoices?|ads?|advertising|chat|notifications?|tracking|analytics|scraping|deployment|integration(?:s)?|search|upload(?:s)?|downloads?|forms?|accounts?|features?|pages?|screens?)\s*\.?$/i.test(q)
+    && !/\b(?:but|except|until|yet|otherwise|instead|rather|and then)\b/i.test(q);
+}
+
 function analyzeLocal(text){
   const check=validateInput(text);if(!check.ok)throw new Error(check.error);
   const items=[];
@@ -481,15 +537,24 @@ function mergeModelProposals(text,modelItems){
   }
   return {...result,mode:"ai-assisted",notice:"AI suggestions are unresolved until reviewed. Local evidence/missing checks remain active.",modelAccepted:accepted,modelRejected:rejected};
 }
-function questionsFor(items){
-  const qs=[],seen=new Set();
-  for(const i of items.filter(i=>i.review!=="rejected"&&(i.status==="missing"||i.status==="unclear"||i.review==="pending"))){
+function questionsFor(items,{clientSafe=false}={}){
+  const qs=[],seen=new Set(),open=items.filter(i=>i.review!=="rejected"&&(i.status==="missing"||i.status==="unclear"||i.review==="pending"));
+  const custom=new Map();
+  for(const i of open)if(i.status==="missing"&&i.edited&&i.value.trim()&&!UNSAFE.test(i.value))for(const k of i.keys)custom.set(k,i.value.trim());
+  const add=(key,question,why,priority)=>{
+    if(seen.has(question))return;seen.add(question);
+    qs.push({key,question,why,priority,label:PRIORITY_LABELS[priority]});
+  };
+  for(const i of open){
+    if(UNSAFE.test(i.value)||UNSAFE.test(i.evidence?.quote||"")){
+      add("privacy","Please clarify the requirement without sharing credentials, secrets or instruction-like text.","Avoids forwarding sensitive source material.",1);
+      continue;
+    }
     for(const key of i.keys){
       const field=FIELDS.find(f=>f.key===key);
       const style=/^(?:modern|premium|clean|professional|beautiful|simple)$/i.test(i.value.trim());
-      const question=field?.question||(style?"What visual style should the project follow? Share two examples and explain what you like about them.":"Can you clarify: "+i.value.slice(0,150)+"?");
-      if(seen.has(question))continue;seen.add(question);
-      qs.push({key,question,why:field?.why||"Clarifies the intended meaning.",priority:field?.priority||3,label:PRIORITY_LABELS[field?.priority||3]});
+      const question=custom.get(key)||field?.question||(style?"What visual style should the project follow? Share two examples and explain what you like about them.":i.excluded?"Please confirm the stated exclusion and any permitted alternative.":clientSafe?"Which remaining requirement needs clarification, and what outcome is expected?":"Can you clarify: "+i.value.slice(0,150).replace(/[.!?]+$/,"")+"?");
+      add(key,question,field?.why||"Clarifies the intended meaning.",field?.priority||3);
     }
   }
   return qs.sort((a,b)=>a.priority-b.priority||a.question.localeCompare(b.question));
@@ -497,9 +562,12 @@ function questionsFor(items){
 function approvedItems(items){
   return items.filter(i=>i.review==="approved"&&i.status==="confirmed"&&typeof i.value==="string"&&i.value.trim());
 }
-function makeBrief(items,sourceText=""){
+function makeBrief(items,sourceText="",{truncated=false}={}){
   const approved=approvedItems(items),open=items.filter(i=>i.review!=="rejected"&&!approved.includes(i));
-  const lines=["PROJECT BRIEF — reviewed draft","","CONFIRMED REQUIREMENTS"];
+  const lines=["PROJECT BRIEF — reviewed draft"];
+  if(truncated)lines.push("WARNING: Partial review — only the first source segments were analyzed. Split the request and review the remainder before relying on this draft.");
+  if(UNSAFE.test(sourceText)||items.some(i=>UNSAFE.test(i.value)||UNSAFE.test(i.evidence?.quote||"")))lines.push("WARNING: Potential sensitive or instruction-like text may appear in the source appendix. Review and redact before sharing.");
+  lines.push("","CONFIRMED REQUIREMENTS");
   const obligations=approved.filter(i=>!i.contextOnly||i.excluded);
   if(!obligations.length)lines.push("No approved requirements yet.");
   else for(const i of obligations)lines.push("• "+i.value+(i.excluded?" [constraint / exclusion]":""));
@@ -522,6 +590,32 @@ function makeBrief(items,sourceText=""){
   return {text:lines.join("\n"),deliverables,questions:q,confirmed:approved.length,unresolved:open.length};
 }
 
+/** Deliberately separate sharing projection. Only approved, non-sensitive
+ * interpretations and safe clarification questions; no raw source appendix
+ * or unresolved raw values. User still reviews wording before sending. */
+function makeClientBrief(items,{truncated=false,checkedIds=new Set()}={}){
+  const approved=approvedItems(items),safe=approved.filter(i=>!UNSAFE.test(i.value)&&!UNSAFE.test(i.evidence?.quote||""));
+  const obligations=safe.filter(i=>!i.contextOnly||i.excluded);
+  const context=safe.filter(i=>i.contextOnly&&!i.excluded);
+  const deliverables=safe.filter(i=>!i.excluded&&!i.contextOnly&&!i.metadataOnly&&i.deliverableCandidate!==false&&(i.keys.includes("deliverables")||i.keys.includes("goal")));
+  const q=questionsFor(items,{clientSafe:true});
+  const lines=["CLIENT BRIEF — proposed scope for review"];
+  if(truncated)lines.push("PARTIAL REVIEW: The full request needs further review before a scope agreement.");
+  if(safe.length<approved.length)lines.push("Some approved details need private review before they can be shared.");
+  lines.push("","REVIEWED REQUIREMENTS");
+  if(!obligations.length)lines.push("No approved requirements yet.");
+  for(const i of obligations)lines.push("• "+i.value+(i.excluded?" [constraint / exclusion]":""));
+  if(context.length){lines.push("","CLIENT INPUTS / BACKGROUND");for(const i of context)lines.push("• "+i.value);}
+  lines.push("","DELIVERABLES CHECKLIST");
+  if(!deliverables.length)lines.push("No approved deliverables yet.");
+  for(const i of deliverables)lines.push((checkedIds.has(i.id)?"[x] ":"[ ] ")+i.value);
+  lines.push("","OPEN DECISIONS / QUESTIONS");
+  if(!q.length)lines.push("No open questions in this review. Confirm the scope together.");
+  q.forEach((v,n)=>lines.push((n+1)+". "+v.question));
+  lines.push("","Please review and confirm before work begins. This is not an estimate or contract.");
+  return {text:lines.join("\n"),withheld:approved.length-safe.length,questions:q,deliverables};
+}
+
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const themeButton=$("theme-toggle");
@@ -538,20 +632,21 @@ function setDraftFocus(enabled){
   focusDraft.setAttribute("aria-pressed",String(enabled));
   focusDraft.querySelector("span").textContent=enabled?"Exit focus":"Expand";
   focusDraft.title=enabled?"Return to review workspace":"Expand document workspace";
-  if(enabled){$("brief-panel").scrollIntoView({block:"start",behavior:"instant"});}
+  if(enabled){$("brief-panel").scrollIntoView({block:"start",behavior:"instant"});}queueNav();
 }
 focusDraft.addEventListener("click",()=>setDraftFocus(focusDraft.getAttribute("aria-pressed")!=="true"));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&focusDraft.getAttribute("aria-pressed")==="true"){setDraftFocus(false);focusDraft.focus();}});
 document.querySelectorAll(".steps a,.mobile-navigation a").forEach(a=>a.addEventListener("click",()=>{if(a.getAttribute("href")!=="#brief-panel")setDraftFocus(false);}));
 
 const mobileLinks=[...document.querySelectorAll("[data-mobile-step]")];
-let navFrame=0;
+let navFrame=0,mobileSection=0;
 function syncMobileNavigation(){
   navFrame=0;
   const panels=["request-panel","review-panel","brief-panel"];
   let section=0;
   for(let i=0;i<panels.length;i++)if($(panels[i]).getBoundingClientRect().top<=window.innerHeight*.32)section=i;
   if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)section=2;
+  mobileSection=section;syncMobileDraftAction();
   mobileLinks.forEach((a,i)=>{const active=i===section;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
 }
 function queueNav(){if(!navFrame)navFrame=requestAnimationFrame(syncMobileNavigation);}
@@ -562,20 +657,42 @@ const samples={
  studio:"Create a booking app for our photography studio. We already have a logo. Add a calendar. Budget ₹25,000. Maybe include online payments later. We need it by next week.",
  dashboard:"Our existing dashboard is outdated. Add CSV export and a search feature. The client will supply sample data. We need three screens. Budget is flexible. Who will approve the final reports?"
 };
-let tracedId=null,source="",items=[],filter="all",busy=false,dirty=false,draftGenerated=false,reviewRevision=0,generatedRevision=-1,checks=new Set(),config={aiAvailable:false};
+let tracedId=null,source="",items=[],filter="all",busy=false,dirty=false,truncated=false,draftGenerated=false,reviewRevision=0,generatedRevision=-1,checks=new Set(),config={aiAvailable:false};
 function announce(id,message,error=false){const n=$(id);n.textContent=message;n.classList.toggle("error",error);}
 function charCount(){$("char-count").textContent=$("request").value.length.toLocaleString()+" / "+MAX_INPUT.toLocaleString();}
 function step(n){for(let i=1;i<=3;i++){$("step"+i).classList.toggle("active",i===n);$("step"+i).classList.toggle("done",i<n);if(i===n)$("step"+i).setAttribute("aria-current","step");else $("step"+i).removeAttribute("aria-current");}}
-function resetReview(){tracedId=null;source="";items=[];filter="all";dirty=false;draftGenerated=false;reviewRevision=0;generatedRevision=-1;checks.clear();$("items").replaceChildren();$("review-empty").hidden=false;$("review-toolbar").hidden=true;$("review-notice").hidden=true;$("brief-empty").hidden=false;$("brief-content").hidden=true;$("output-area").hidden=true;$("evidence-preview").hidden=true;$("dirty-notice").hidden=true;$("request").removeAttribute("aria-invalid");$("draft").value="";step(1);updateCounts();announce("output-status","");announce("review-feedback","");}
+function resetReview(){
+  $("consent").checked=false;tracedId=null;source="";items=[];filter="all";dirty=false;truncated=false;draftGenerated=false;reviewRevision=0;generatedRevision=-1;checks.clear();
+  // Clear content, not merely hide it: prior client details must not survive in hidden DOM.
+  for(const id of ["items","source-highlight","evidence-offset","brief-summary","questions","checklist","review-notice"])$(id).replaceChildren();
+  $("review-empty").hidden=false;$("review-toolbar").hidden=true;$("review-notice").hidden=true;$("brief-empty").hidden=false;$("brief-content").hidden=true;$("output-area").hidden=true;$("evidence-preview").hidden=true;$("dirty-notice").hidden=true;
+  $("review-progress").textContent="0 reviewed";$("progress-fraction").textContent="0 / 0";$("review-meter").max=1;$("review-meter").value=0;$("deliverable-count").textContent="0/0";
+  $("request").removeAttribute("aria-invalid");$("draft").value="";$("client-draft").value="";$("client-export").open=false;step(1);updateCounts();syncDraftControls();announce("output-status","");announce("review-feedback","");
+}
+function startLocalSession(){
+  document.querySelector('input[value="local"]').checked=true;
+  $("consent-row").hidden=true;$("consent").checked=false;$("mode-label").textContent="Local analysis";
+}
 function confirmChange(){return !items.length||window.confirm("Replace the current reviewed brief? Unsaved edits will be lost.");}
-function confirmDiscard(){return !items.length&&!$("request").value.trim()||window.confirm("Replace this request and its current review? Unsaved edits will be lost.");}
+function confirmDiscard(){return !items.length&&!$("request").value.trim()||window.confirm("Clear this request, evidence, review and drafts from this workspace? Unsaved edits will be lost. Copied or downloaded files are not affected.");}
 function lockReviewControls(){for(const control of $("items").querySelectorAll("button,input,textarea,select"))control.disabled=dirty||busy;}
+function syncMobileDraftAction(){
+  const action=$("mobile-draft-action");
+  const needsDraft=items.length>0&&(!draftGenerated||generatedRevision!==reviewRevision);
+  const visible=window.innerWidth<=680&&mobileSection===1&&needsDraft&&!dirty&&!busy&&focusDraft.getAttribute("aria-pressed")!=="true";
+  action.hidden=!visible;action.disabled=!visible;
+  action.textContent=draftGenerated?"Update draft":"Create draft";
+  document.documentElement.classList.toggle("mobile-draft-action-visible",visible);
+}
+$("mobile-draft-action").addEventListener("click",()=>{if(!$("mobile-draft-action").disabled&&!$("generate").disabled)$("generate").click();});
 function syncDraftControls(){
   $("generate").disabled=busy||dirty||!items.length;
   const canExport=draftGenerated&&!dirty&&!busy&&generatedRevision===reviewRevision;
-  for(const id of ["copy-brief","download","copy-questions"])$(id).disabled=!canExport;
+  for(const id of ["copy-brief","download","copy-questions","copy-client","download-client"])$(id).disabled=!canExport;
   $("checklist").querySelectorAll("input").forEach(input=>input.disabled=!canExport);
+  syncMobileDraftAction();
 }
+function updateClientPreview(){if(draftGenerated)$("client-draft").value=makeClientBrief(items,{truncated,checkedIds:checks}).text;}
 function syncSourceState(){
   const before=dirty;dirty=Boolean(items.length&&$("request").value!==source);
   $("dirty-notice").hidden=!dirty;
@@ -590,14 +707,14 @@ function syncSourceState(){
   }
   lockReviewControls();syncDraftControls();
 }
-$("request").addEventListener("input",()=>{charCount();$("request").removeAttribute("aria-invalid");syncSourceState();});
-$("restore-source").addEventListener("click",()=>{$("request").value=source;charCount();syncSourceState();$("request").focus();});
-$("sample").addEventListener("click",()=>{if(busy||!confirmDiscard())return;setDraftFocus(false);resetReview();$("request").value=samples[$("sample-kind").value]||samples.bakery;charCount();announce("input-status","Example loaded. Analyze it, or edit it first.");$("request").focus();});
-$("reset").addEventListener("click",()=>{if(busy||!confirmDiscard())return;setDraftFocus(false);resetReview();$("request").value="";charCount();announce("input-status","New workspace ready.");$("request").focus();});
+$("request").addEventListener("input",()=>{$("consent").checked=false;charCount();$("request").removeAttribute("aria-invalid");syncSourceState();});
+$("restore-source").addEventListener("click",()=>{$("request").value=source;$("consent").checked=false;charCount();syncSourceState();$("request").focus();});
+$("sample").addEventListener("click",()=>{if(busy||!confirmDiscard())return;setDraftFocus(false);resetReview();startLocalSession();$("request").value=samples[$("sample-kind").value]||samples.bakery;charCount();announce("input-status","Example loaded. Analyze it, or edit it first.");$("request").focus();});
+$("reset").addEventListener("click",()=>{if(busy||!confirmDiscard())return;setDraftFocus(false);resetReview();startLocalSession();$("request").value="";charCount();announce("input-status","Previous workspace cleared. New local brief ready.");$("request").focus();});
 $("privacy-btn").addEventListener("click",()=>{const p=$("privacy-info");p.hidden=!p.hidden;$("privacy-btn").setAttribute("aria-expanded",String(!p.hidden));});
-document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener("change",()=>{$("consent-row").hidden=r.value!=="ai"||!r.checked;}));
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener("change",()=>{$("consent").checked=false;$("consent-row").hidden=r.value!=="ai"||!r.checked;}));
 async function loadConfig(){try{const r=await fetch("api/config",{cache:"no-store"});if(r.ok)config=await r.json();}catch{}const ai=document.querySelector('input[value="ai"]');ai.disabled=!config.aiAvailable;$("ai-status").textContent=config.aiAvailable?"Optional Gemini · consent required":"Not configured; local review works";if(!config.aiAvailable){document.querySelector('input[value="local"]').checked=true;$("consent-row").hidden=true;}}
-$("ai-status").textContent="Offline preview: no external AI";
+$("ai-status").textContent="Local-only mode: no external AI";
 function updateCounts(){for(const s of ["all","confirmed","unclear","missing"])$("count-"+s).textContent=items.filter(i=>s==="all"||i.status===s).length;document.querySelectorAll("[data-filter]").forEach(b=>{const selected=b.dataset.filter===filter;b.classList.toggle("filter-active",selected);b.setAttribute("aria-pressed",String(selected));});}
 function evidence(i){if(dirty){announce("input-status","Reanalyze the edited request before reviewing evidence.",true);return;}if(!i.evidence)return;const p=$("source-highlight"),e=i.evidence;p.replaceChildren(document.createTextNode(source.slice(0,e.start)),el("mark",null,e.quote),document.createTextNode(source.slice(e.end)));$("evidence-offset").textContent=e.start+"–"+e.end;$("evidence-preview").hidden=false;tracedId=i.id;document.querySelectorAll(".item").forEach(c=>c.classList.toggle("traced",c.dataset.itemId===i.id));$("request").focus();$("request").setSelectionRange(e.start,e.end);$("evidence-preview").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
 $("return-evidence").addEventListener("click",()=>{
@@ -627,12 +744,15 @@ function render(){
     const card=el("article","item"+(i.review==="rejected"?" rejected":""));card.dataset.status=i.status;card.dataset.itemId=i.id;card.classList.toggle("traced",i.id===tracedId);
     const top=el("div","item-top");const name=i.status==="confirmed"?(i.review==="approved"?"Confirmed":"Stated · review"):i.status==="unclear"?"Unclear":"Missing";
     top.append(el("span","badge "+i.status,name),el("span",i.review==="approved"?"reviewed-badge":"unreviewed-badge",i.review==="approved"?"✓ Approved":i.review==="rejected"?"Rejected":i.origin==="ai"?"AI suggestion":"Needs review"));card.append(top,el("div","item-cat",i.category),el("h3",null,i.value));
+    const evidenceLabel=!i.evidence?"No source quote · ask client":i.edited?"Edited interpretation · original quote":i.review==="approved"?"Source quote · human reviewed":i.review==="rejected"?"Source quote · rejected":"Source quote · not approval";
+    card.append(el("div","evidence-label"+(!i.evidence?" missing-evidence":""),evidenceLabel));
     if(i.evidence){const q=button("","quote",()=>evidence(i));q.append(el("strong",null,"Show exact source"),document.createTextNode("“"+i.evidence.quote+"”"));card.append(q);}
     card.append(el("p",null,i.reason)); if(i.contextOnly)card.append(el("p",null,"Context only — excluded from deliverables."));
     const acts=el("div","item-actions");
-    if(i.review==="rejected"||i.review==="approved"){acts.append(button("Undo review","undo",()=>{if(dirty)return; i.review="pending";refresh("Review undone.");}));if(i.review==="approved")acts.append(button("Edit","edit-item",()=>editForm(i,card)));}
+    if(i.review==="rejected"||i.review==="approved"){acts.append(button("Undo review","undo",()=>{if(dirty)return; i.review="pending";if(i.excluded&&!i.edited)i.status="unclear";refresh("Review undone.");}));if(i.review==="approved")acts.append(button("Edit","edit-item",()=>editForm(i,card)));}
     else {
       if(i.status==="confirmed"&&!i.excluded)acts.append(button("Approve quote","approve",()=>{if(dirty)return; i.review="approved";refresh("Requirement approved.");}));
+      if(canConfirmExclusion(i,source))acts.append(button("Confirm exclusion","approve",()=>{if(dirty||busy||!canConfirmExclusion(i,source))return;i.status="confirmed";i.review="approved";refresh("Exclusion confirmed. It stays outside the deliverables.");}));
       acts.append(button(i.status==="missing"?"Edit question":"Review / edit","edit-item",()=>editForm(i,card)),button("Reject","reject",()=>{if(dirty)return; i.review="rejected";refresh("Requirement rejected.");}));
     }
     card.append(acts);$("items").append(card);
@@ -652,24 +772,28 @@ $("analyze").addEventListener("click",async()=>{
  const useAI=document.querySelector('input[name="mode"]:checked')?.value==="ai";
  if(useAI&&!$("consent").checked){announce("input-status","Consent is required before sending text to a model.",true);return;}
  if(items.length&&!confirmChange())return;
+ if(useAI)$("consent").checked=false;
  busy=true;lockReviewControls();syncDraftControls();for(const id of ["analyze","sample","sample-kind","reset"])$(id).disabled=true;$("request").readOnly=true;announce("input-status",useAI?"Analyzing with optional AI…":"Reviewing source…");
  try {
    let result;
    if(useAI){try{const r=await fetch("api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,ai:true,consent:true}),signal:AbortSignal.timeout(17000)});if(!r.ok)throw new Error("Unavailable");result=await r.json();if(!Array.isArray(result.items))throw new Error("Invalid reply");}catch{result=analyzeLocal(text);result.notice="AI unavailable; local review shown.";}}
    else result=analyzeLocal(text);
-   resetReview();source=text;items=result.items;dirty=false;$("review-empty").hidden=true;$("review-toolbar").hidden=false;$("review-notice").hidden=false;$("review-notice").textContent=result.notice+(result.truncated?" Long request: only the first source segments were reviewed.":"");$("brief-empty").hidden=true;$("brief-content").hidden=false;$("generate").disabled=false;$("copy-brief").disabled=false;$("download").disabled=false;$("copy-questions").disabled=false;step(2);refresh();announce("input-status",items.length+" review items ready. Click a source quote to trace it.");$("review-title").focus({preventScroll:true});if(window.innerWidth<=680)$("review-panel").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});$("mode-label").textContent=result.mode==="ai-assisted"?"AI + evidence review":"Local analysis";
+   resetReview();source=text;items=result.items;dirty=false;truncated=Boolean(result.truncated);$("review-empty").hidden=true;$("review-toolbar").hidden=false;$("review-notice").hidden=false;$("review-notice").textContent=result.notice+(result.truncated?" Long request: only the first source segments were reviewed.":"");$("brief-empty").hidden=true;$("brief-content").hidden=false;$("generate").disabled=false;$("copy-brief").disabled=false;$("download").disabled=false;$("copy-questions").disabled=false;step(2);refresh();announce("input-status",items.length+" review items ready. Click a source quote to trace it.");$("review-title").focus({preventScroll:true});if(window.innerWidth<=680)$("review-panel").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});$("mode-label").textContent=result.mode==="ai-assisted"?"AI + evidence review":"Local analysis";
  }catch{announce("input-status","Could not analyze this request. Please try again.",true);}finally{busy=false;for(const id of ["analyze","sample","sample-kind","reset"])$(id).disabled=false;$("request").readOnly=false;lockReviewControls();syncDraftControls();}
 });
-$("generate").addEventListener("click",()=>{if(busy||dirty||!items.length)return;if(draftGenerated&&!window.confirm("Regenerate and replace your edited draft?"))return;const output=makeBrief(items,source);$("draft").value=output.text;$("output-area").hidden=false;draftGenerated=true;generatedRevision=reviewRevision;$("copy-brief").disabled=false;$("download").disabled=false;$("copy-questions").disabled=false;step(3);const list=$("checklist");list.replaceChildren();checks.clear();for(const i of output.deliverables){const label=el("label","check-label");const input=el("input");input.type="checkbox";input.addEventListener("change",()=>{if(generatedRevision!==reviewRevision||dirty){input.checked=checks.has(i.id);announce("output-status","Regenerate the brief before changing its checklist.",true);return;}
+$("generate").addEventListener("click",()=>{if(busy||dirty||!items.length)return;if(draftGenerated&&!window.confirm("Regenerate and replace your edited draft?"))return;const output=makeBrief(items,source,{truncated});$("draft").value=output.text;$("output-area").hidden=false;draftGenerated=true;generatedRevision=reviewRevision;$("copy-brief").disabled=false;$("download").disabled=false;$("copy-questions").disabled=false;step(3);const list=$("checklist");list.replaceChildren();checks.clear();for(const i of output.deliverables){const label=el("label","check-label");const input=el("input");input.type="checkbox";input.addEventListener("change",()=>{if(generatedRevision!==reviewRevision||dirty){input.checked=checks.has(i.id);announce("output-status","Regenerate the brief before changing its checklist.",true);return;}
       input.checked?checks.add(i.id):checks.delete(i.id);
       $("deliverable-count").textContent=checks.size+"/"+output.deliverables.length;
       const old=(input.checked?"[ ] ":"[x] ")+i.value;
       const next=(input.checked?"[x] ":"[ ] ")+i.value;
       const lines=$("draft").value.split("\n"),positions=lines.map((v,n)=>v===old?n:-1).filter(n=>n>=0);
       if(positions.length===1){lines[positions[0]]=next;$("draft").value=lines.join("\n");}
-      else { input.checked=!input.checked; if(input.checked)checks.add(i.id);else checks.delete(i.id);$("deliverable-count").textContent=checks.size+"/"+output.deliverables.length;announce("output-status","This checklist line was edited or duplicated in the draft. Adjust it manually or regenerate.",true); }});label.append(input,document.createTextNode(i.value));list.append(label);}if(!output.deliverables.length)list.append(el("p","mini-empty","No human-approved deliverables yet."));$("deliverable-count").textContent="0/"+output.deliverables.length;const qs=$("questions");qs.replaceChildren();for(const q of output.questions){const li=el("li",null,q.question);li.append(el("small",null,q.why));qs.append(li);}if(!output.questions.length)qs.append(el("li","mini-empty","No unresolved decision categories."));announce("output-status","Draft generated. Edit or copy it. Unapproved items remain open.");$("draft").focus();$("draft").setSelectionRange(0,0);$("draft").scrollTop=0;});
-async function copyText(text,label){if(dirty||generatedRevision!==reviewRevision){announce("output-status","Regenerate the draft before exporting.",true);return;}try{await navigator.clipboard.writeText(text);announce("output-status",label+" copied.");}catch{ const ta=el("textarea");ta.value=text;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand("copy");}catch{}ta.remove();if(ok)announce("output-status",label+" copied.");else announce("output-status","Copy blocked by browser. Select the draft text manually.",true);}}
-$("copy-brief").addEventListener("click",()=>copyText($("draft").value,"Brief"));$("copy-questions").addEventListener("click",()=>copyText(questionsFor(items).map((q,n)=>(n+1)+". "+q.question).join("\n"),"Questions"));$("download").addEventListener("click",()=>{if(dirty||generatedRevision!==reviewRevision)return;const url=URL.createObjectURL(new Blob([$("draft").value],{type:"text/plain;charset=utf-8"}));const a=el("a");a.href=url;a.download="BriefReady-draft.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce("output-status","Draft file prepared.");});
+      else { input.checked=!input.checked; if(input.checked)checks.add(i.id);else checks.delete(i.id);$("deliverable-count").textContent=checks.size+"/"+output.deliverables.length;announce("output-status","This checklist line was edited or duplicated in the draft. Adjust it manually or regenerate.",true); }updateClientPreview();});label.append(input,document.createTextNode(i.value));list.append(label);}if(!output.deliverables.length)list.append(el("p","mini-empty","No human-approved deliverables yet."));$("deliverable-count").textContent="0/"+output.deliverables.length;const qs=$("questions");qs.replaceChildren();for(const q of output.questions){const li=el("li",null,q.question);li.append(el("small",null,q.why));qs.append(li);}if(!output.questions.length)qs.append(el("li","mini-empty","No unresolved decision categories."));updateClientPreview();syncDraftControls();announce("output-status",truncated?"Partial draft generated. Split the request and review the remaining source before sharing.":"Draft generated. Edit or copy it. Unapproved items remain open.",truncated);$("draft").focus();$("draft").setSelectionRange(0,0);$("draft").scrollTop=0;});
+async function copyText(text,label){if(dirty||busy||!draftGenerated||generatedRevision!==reviewRevision){announce("output-status","Regenerate the draft before exporting.",true);return;}try{await navigator.clipboard.writeText(text);announce("output-status",label+" copied.");}catch{ const ta=el("textarea");ta.value=text;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand("copy");}catch{}ta.remove();if(ok)announce("output-status",label+" copied.");else announce("output-status","Copy blocked by browser. Select the draft text manually.",true);}}
+$("copy-brief").addEventListener("click",()=>copyText($("draft").value,"Brief"));$("copy-questions").addEventListener("click",()=>copyText(questionsFor(items).map((q,n)=>(n+1)+". "+q.question).join("\n"),"Questions"));function downloadText(text,filename,label){if(dirty||busy||!draftGenerated||generatedRevision!==reviewRevision)return;const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const a=el("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce("output-status",label+" file prepared.");}
+$("download").addEventListener("click",()=>downloadText($("draft").value,"BriefReady-draft.txt","Draft"));
+$("copy-client").addEventListener("click",()=>copyText($("client-draft").value,"Client brief"));
+$("download-client").addEventListener("click",()=>downloadText($("client-draft").value,"BriefReady-client-brief.txt","Client brief"));
 charCount();updateCounts();step(1);
 
 </script>

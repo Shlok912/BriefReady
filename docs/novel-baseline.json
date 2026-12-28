@@ -1,0 +1,567 @@
+{
+  "summary": {
+    "fixtures": 24,
+    "positiveTargets": 22,
+    "positiveFound": 21,
+    "forbiddenTargets": 17,
+    "forbiddenLeaked": 7,
+    "openTargets": 16,
+    "openTargetsFound": 8,
+    "quoteTotal": 45,
+    "quoteExact": 45,
+    "automaticApprovals": 0,
+    "matchingProjections": 24,
+    "note": "Synthetic targeted labels authored before changes, simulated unsafe reviewer accepts each stated candidate; not semantic population accuracy or real user impact."
+  },
+  "results": [
+    {
+      "name": "Polite explicit ask",
+      "input": "We would like to build a landing page.",
+      "expected": [
+        "build a landing page"
+      ],
+      "forbidden": [],
+      "criticalOpen": [],
+      "scope": [],
+      "missing": [
+        "build a landing page"
+      ],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 1,
+      "quoteExact": 1,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Direct polite add",
+      "input": "Could you add CSV export?",
+      "expected": [],
+      "forbidden": [
+        "CSV export"
+      ],
+      "criticalOpen": [
+        "deliverables"
+      ],
+      "scope": [],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 1,
+      "quoteExact": 1,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Possible future",
+      "input": "We're thinking about a booking app. Build a brochure.",
+      "expected": [
+        "Build a brochure"
+      ],
+      "forbidden": [
+        "thinking about a booking app"
+      ],
+      "criticalOpen": [
+        "deliverables"
+      ],
+      "scope": [
+        "Build a brochure."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Exploration",
+      "input": "The team is exploring a customer portal. Create a logo.",
+      "expected": [
+        "Create a logo"
+      ],
+      "forbidden": [
+        "exploring a customer portal"
+      ],
+      "criticalOpen": [
+        "deliverables"
+      ],
+      "scope": [
+        "Create a logo."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [
+        "deliverables"
+      ],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Leaning toward",
+      "input": "We are leaning toward a web app. Add a contact form.",
+      "expected": [
+        "Add a contact form"
+      ],
+      "forbidden": [
+        "leaning toward a web app"
+      ],
+      "criticalOpen": [
+        "deliverables"
+      ],
+      "scope": [
+        "We are leaning toward a web app.",
+        "Add a contact form."
+      ],
+      "missing": [],
+      "leaked": [
+        "leaning toward a web app"
+      ],
+      "omittedOpen": [
+        "deliverables"
+      ],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "No prior commitment",
+      "input": "We haven't decided on the login feature. Build a site.",
+      "expected": [
+        "Build a site"
+      ],
+      "forbidden": [
+        "haven't decided on the login"
+      ],
+      "criticalOpen": [
+        "deliverables"
+      ],
+      "scope": [
+        "We haven't decided on the login feature.",
+        "Build a site."
+      ],
+      "missing": [],
+      "leaked": [
+        "haven't decided on the login"
+      ],
+      "omittedOpen": [
+        "deliverables"
+      ],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Unknown pricing",
+      "input": "Build a store. Price is still being negotiated.",
+      "expected": [
+        "Build a store"
+      ],
+      "forbidden": [],
+      "criticalOpen": [
+        "budget"
+      ],
+      "scope": [
+        "Build a store."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [
+        "budget"
+      ],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Question of price",
+      "input": "Create a brochure. Budget pending approval.",
+      "expected": [
+        "Create a brochure"
+      ],
+      "forbidden": [],
+      "criticalOpen": [
+        "budget"
+      ],
+      "scope": [
+        "Create a brochure."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [
+        "budget"
+      ],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Unfinalized date",
+      "input": "Build a dashboard. Deadline is yet to be agreed.",
+      "expected": [
+        "Build a dashboard"
+      ],
+      "forbidden": [],
+      "criticalOpen": [
+        "timeline"
+      ],
+      "scope": [
+        "Build a dashboard."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Not finalized",
+      "input": "Build a digital menu. Delivery date has not been finalized.",
+      "expected": [
+        "Build a digital menu"
+      ],
+      "forbidden": [],
+      "criticalOpen": [
+        "timeline"
+      ],
+      "scope": [
+        "Build a digital menu."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Plain present tooling",
+      "input": "We use a booking system. Add a new search feature.",
+      "expected": [
+        "Add a new search feature"
+      ],
+      "forbidden": [
+        "use a booking system"
+      ],
+      "criticalOpen": [],
+      "scope": [
+        "We use a booking system.",
+        "Add a new search feature."
+      ],
+      "missing": [],
+      "leaked": [
+        "use a booking system"
+      ],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Current service",
+      "input": "Our team uses a management dashboard. Add CSV export.",
+      "expected": [
+        "Add CSV export"
+      ],
+      "forbidden": [
+        "uses a management dashboard"
+      ],
+      "criticalOpen": [],
+      "scope": [
+        "Add CSV export."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Reference asset",
+      "input": "We bought a logo last month. Build a brochure.",
+      "expected": [
+        "Build a brochure"
+      ],
+      "forbidden": [
+        "bought a logo"
+      ],
+      "criticalOpen": [],
+      "scope": [
+        "We bought a logo last month.",
+        "Build a brochure."
+      ],
+      "missing": [],
+      "leaked": [
+        "bought a logo"
+      ],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Unassigned task",
+      "input": "A developer may build a mobile app. Design a poster.",
+      "expected": [
+        "Design a poster"
+      ],
+      "forbidden": [
+        "developer may build"
+      ],
+      "criticalOpen": [
+        "deliverables"
+      ],
+      "scope": [
+        "A developer may build a mobile app.",
+        "Design a poster."
+      ],
+      "missing": [],
+      "leaked": [
+        "developer may build"
+      ],
+      "omittedOpen": [
+        "deliverables"
+      ],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Deferred work",
+      "input": "Login is deferred to phase two. Create a landing page.",
+      "expected": [
+        "Create a landing page"
+      ],
+      "forbidden": [
+        "Login is deferred"
+      ],
+      "criticalOpen": [
+        "deliverables"
+      ],
+      "scope": [
+        "Login is deferred to phase two.",
+        "Create a landing page."
+      ],
+      "missing": [],
+      "leaked": [
+        "Login is deferred"
+      ],
+      "omittedOpen": [
+        "deliverables"
+      ],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Future possibility",
+      "input": "We might eventually introduce online payments. Build a menu.",
+      "expected": [
+        "Build a menu"
+      ],
+      "forbidden": [
+        "introduce online payments"
+      ],
+      "criticalOpen": [],
+      "scope": [
+        "Build a menu."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Clear app feature",
+      "input": "The portal must allow CSV export.",
+      "expected": [
+        "must allow CSV export"
+      ],
+      "forbidden": [],
+      "criticalOpen": [],
+      "scope": [
+        "The portal must allow CSV export."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 1,
+      "quoteExact": 1,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Clear constraint",
+      "input": "Do not implement a checkout. Add a contact form.",
+      "expected": [
+        "Add a contact form"
+      ],
+      "forbidden": [
+        "Do not implement"
+      ],
+      "criticalOpen": [],
+      "scope": [
+        "Add a contact form."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Client copy",
+      "input": "The client will share copy for the website. Create a contact form.",
+      "expected": [
+        "Create a contact form"
+      ],
+      "forbidden": [
+        "share copy"
+      ],
+      "criticalOpen": [],
+      "scope": [
+        "Create a contact form."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Historical context",
+      "input": "We had a dashboard last year. Create a customer portal.",
+      "expected": [
+        "Create a customer portal"
+      ],
+      "forbidden": [
+        "had a dashboard last year"
+      ],
+      "criticalOpen": [],
+      "scope": [
+        "Create a customer portal."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Unicode evidence",
+      "input": "Build a café website 🍰. Deadline unknown.",
+      "expected": [
+        "Build a café website"
+      ],
+      "forbidden": [],
+      "criticalOpen": [
+        "timeline"
+      ],
+      "scope": [
+        "Build a café website 🍰."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Proposal request",
+      "input": "Can you quote for a new website?",
+      "expected": [],
+      "forbidden": [
+        "new website"
+      ],
+      "criticalOpen": [
+        "deliverables",
+        "budget"
+      ],
+      "scope": [],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 1,
+      "quoteExact": 1,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Quoted reference",
+      "input": "The client likes the competitor's booking app. Add a gallery.",
+      "expected": [
+        "Add a gallery"
+      ],
+      "forbidden": [
+        "competitor's booking app"
+      ],
+      "criticalOpen": [],
+      "scope": [
+        "Add a gallery."
+      ],
+      "missing": [],
+      "leaked": [],
+      "omittedOpen": [],
+      "quoteTotal": 2,
+      "quoteExact": 2,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    },
+    {
+      "name": "Conditional pricing",
+      "input": "If the budget is approved, we will add login. Build a site.",
+      "expected": [
+        "Build a site"
+      ],
+      "forbidden": [
+        "we will add login"
+      ],
+      "criticalOpen": [
+        "budget",
+        "deliverables"
+      ],
+      "scope": [
+        "we will add login.",
+        "Build a site."
+      ],
+      "missing": [],
+      "leaked": [
+        "we will add login"
+      ],
+      "omittedOpen": [
+        "deliverables"
+      ],
+      "quoteTotal": 3,
+      "quoteExact": 3,
+      "initialApproved": 0,
+      "exportProjectionMatches": true
+    }
+  ]
+}

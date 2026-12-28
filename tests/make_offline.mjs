@@ -4,7 +4,7 @@ const html=read("index.html");
 const css=read("styles.css");
 const engine=read("engine.mjs").replace(/^export\s+/gm,"");
 let app=read("app.mjs").replace(/^import .*?\n/,"");
-app=app.replace(/^loadConfig\(\);$/m,'$("ai-status").textContent="Offline preview: no external AI";');
+app=app.replace(/^loadConfig\(\);$/m,'$("ai-status").textContent="Local-only mode: no external AI";');
 const inline=html.replace('<link rel="stylesheet" href="styles.css">',"<style>\n"+css+"\n</style>")
   .replace('<script src="app.mjs" type="module"></script>',"")
   .replace("</body>","<script>\n"+engine+"\n"+app+"\n</script>\n</body>");

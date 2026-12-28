@@ -1,0 +1,29 @@
+[
+  {
+    "viewport": "desktop",
+    "quick_confirmation": true,
+    "uncertain_sensitive_no_shortcut": true,
+    "constraint_not_deliverable": true,
+    "mobile_shortcut": false,
+    "stale_block": true,
+    "page_errors": []
+  },
+  {
+    "viewport": "small-mobile",
+    "quick_confirmation": true,
+    "uncertain_sensitive_no_shortcut": true,
+    "constraint_not_deliverable": true,
+    "mobile_shortcut": true,
+    "stale_block": true,
+    "page_errors": []
+  },
+  {
+    "viewport": "mobile",
+    "quick_confirmation": true,
+    "uncertain_sensitive_no_shortcut": true,
+    "constraint_not_deliverable": true,
+    "mobile_shortcut": true,
+    "stale_block": true,
+    "page_errors": []
+  }
+]

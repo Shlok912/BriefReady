@@ -2,7 +2,7 @@
 :root {
  color-scheme:light; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
  color:#252b29; background:#fcfcfa; font-size:15px; font-synthesis:none; text-rendering:optimizeLegibility;
- --ink:#252b29;--muted:#65716c;--faint:#7b8580;--line:#dce0db;--bg:#fcfcfa;--surface:#fff;
+ --ink:#252b29;--muted:#59665f;--faint:#66716a;--line:#dce0db;--control-line:#77847b;--bg:#fcfcfa;--surface:#fff;
  --quiet:#f4f5f1;--field:#fbfcfa;--accent:#245d4e;--accent-hover:#1a4c3e;--tint:#e6efea;
  --action:#fff;--focus:#2e8268;--ok:#236848;--warn:#986312;--missing:#596b7b;--danger:#a6352c;
  --paper:#fff;--sh:0 1px 3px #222a2210;box-sizing:border-box;
@@ -114,7 +114,7 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .items:empty{display:none}
 .item{padding:15px 4px 14px 0;border-bottom:1px solid var(--line);min-width:0;position:relative;transition:background .12s}
 .item.traced{background:var(--tint);padding-left:8px}
-.item.rejected{opacity:.67}
+.item.rejected{opacity:1}.item.rejected .unreviewed-badge{color:var(--danger);font-weight:650}
 .item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 .badge{font-size:11px;font-weight:650;display:inline-flex;gap:6px;align-items:center;color:var(--muted)}
 .badge::before{content:"";width:8px;height:8px;border:1.7px solid currentColor;border-radius:50%;flex:none}
@@ -167,7 +167,7 @@ footer{color:var(--muted);font-size:11px;padding:12px 24px;border-top:1px solid 
 .mobile-navigation{display:none}
 :root[data-theme="dark"]{
  color-scheme:dark;color:#e9ede9;background:#191c1a;
- --ink:#e9ede9;--muted:#b2bdb6;--faint:#a1aba5;--line:#414a45;--bg:#191c1a;--surface:#1e2320;
+ --ink:#e9ede9;--muted:#b2bdb6;--faint:#a1aba5;--line:#414a45;--control-line:#829487;--bg:#191c1a;--surface:#1e2320;
  --quiet:#242a25;--field:#232a25;--accent:#93d2b6;--accent-hover:#b7e4cc;--tint:#294037;
  --action:#102d20;--focus:#91cdb2;--ok:#a0ddbd;--warn:#f0c583;--missing:#b4c6d5;--danger:#ffaaa2;
  --paper:#212723;--sh:0 1px 3px #0003;
@@ -229,3 +229,30 @@ footer{color:var(--muted);font-size:11px;padding:12px 24px;border-top:1px solid 
 #review-title:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 #request[aria-invalid="true"]{border-color:var(--danger)}
 @media(max-width:680px){.sample-picker select{min-height:36px}.sample-picker label{font-size:12px!important}}
+
+/* A second, deliberately labeled export without cluttering the workbench. */
+.client-export{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.client-export summary{font-weight:600;color:var(--ink);font-size:13px;cursor:pointer;padding:7px 0;min-height:34px}
+.client-export summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.client-export p{font-size:12px;line-height:1.5;color:var(--muted);margin:7px 0 10px}
+#client-draft{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:200px;resize:vertical;border:1px solid var(--line);border-radius:7px;padding:12px;background:var(--field);color:var(--ink);font:inherit;font-size:13px;line-height:1.45}
+.client-export .output-actions{flex-wrap:wrap}
+@media(max-width:680px){.client-export summary{min-height:44px;font-size:14px}.client-export p{font-size:13px} #client-draft{font-size:16px}}
+
+/* Keep evidence provenance separate from the review-status chip. */
+.evidence-label{margin:6px 0 7px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.evidence-label.missing-evidence{color:var(--missing)}
+
+.mobile-workflow-action{display:none}
+@media(max-width:680px){
+  .mobile-draft-action-visible .mobile-workflow-action{display:block;position:fixed;left:0;right:0;bottom:calc(61px + max(0px, env(safe-area-inset-bottom) - 7px));z-index:19;background:var(--surface);padding:7px 12px 6px;border-top:1px solid var(--line)}
+  #mobile-draft-action{min-height:44px;text-align:center;justify-content:center}
+  .mobile-draft-action-visible main{padding-bottom:132px}
+  .mobile-draft-action-visible .panel :focus-visible{scroll-margin-bottom:135px}
+  .item-actions button{min-height:44px}
+}
+
+/* Distinguish editable controls from subtle decorative separators. */
+textarea,#client-draft,.sample-picker select,.edit-form select{border-color:var(--control-line)}
+textarea:focus,#client-draft:focus,.sample-picker select:focus,.edit-form select:focus{border-color:var(--focus)}
+#main:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}

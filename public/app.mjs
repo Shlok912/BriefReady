@@ -1,4 +1,4 @@
-import {analyzeLocal,validateInput,makeBrief,questionsFor,MAX_INPUT} from "./engine.mjs";
+import {analyzeLocal,validateInput,makeBrief,makeClientBrief,questionsFor,canConfirmExclusion,MAX_INPUT} from "./engine.mjs";
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const themeButton=$("theme-toggle");
@@ -15,20 +15,21 @@ function setDraftFocus(enabled){
   focusDraft.setAttribute("aria-pressed",String(enabled));
   focusDraft.querySelector("span").textContent=enabled?"Exit focus":"Expand";
   focusDraft.title=enabled?"Return to review workspace":"Expand document workspace";
-  if(enabled){$("brief-panel").scrollIntoView({block:"start",behavior:"instant"});}
+  if(enabled){$("brief-panel").scrollIntoView({block:"start",behavior:"instant"});}queueNav();
 }
 focusDraft.addEventListener("click",()=>setDraftFocus(focusDraft.getAttribute("aria-pressed")!=="true"));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&focusDraft.getAttribute("aria-pressed")==="true"){setDraftFocus(false);focusDraft.focus();}});
 document.querySelectorAll(".steps a,.mobile-navigation a").forEach(a=>a.addEventListener("click",()=>{if(a.getAttribute("href")!=="#brief-panel")setDraftFocus(false);}));
 
 const mobileLinks=[...document.querySelectorAll("[data-mobile-step]")];
-let navFrame=0;
+let navFrame=0,mobileSection=0;
 function syncMobileNavigation(){
   navFrame=0;
   const panels=["request-panel","review-panel","brief-panel"];
   let section=0;
   for(let i=0;i<panels.length;i++)if($(panels[i]).getBoundingClientRect().top<=window.innerHeight*.32)section=i;
   if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)section=2;
+  mobileSection=section;syncMobileDraftAction();
   mobileLinks.forEach((a,i)=>{const active=i===section;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
 }
 function queueNav(){if(!navFrame)navFrame=requestAnimationFrame(syncMobileNavigation);}
@@ -39,20 +40,42 @@ const samples={
  studio:"Create a booking app for our photography studio. We already have a logo. Add a calendar. Budget ₹25,000. Maybe include online payments later. We need it by next week.",
  dashboard:"Our existing dashboard is outdated. Add CSV export and a search feature. The client will supply sample data. We need three screens. Budget is flexible. Who will approve the final reports?"
 };
-let tracedId=null,source="",items=[],filter="all",busy=false,dirty=false,draftGenerated=false,reviewRevision=0,generatedRevision=-1,checks=new Set(),config={aiAvailable:false};
+let tracedId=null,source="",items=[],filter="all",busy=false,dirty=false,truncated=false,draftGenerated=false,reviewRevision=0,generatedRevision=-1,checks=new Set(),config={aiAvailable:false};
 function announce(id,message,error=false){const n=$(id);n.textContent=message;n.classList.toggle("error",error);}
 function charCount(){$("char-count").textContent=$("request").value.length.toLocaleString()+" / "+MAX_INPUT.toLocaleString();}
 function step(n){for(let i=1;i<=3;i++){$("step"+i).classList.toggle("active",i===n);$("step"+i).classList.toggle("done",i<n);if(i===n)$("step"+i).setAttribute("aria-current","step");else $("step"+i).removeAttribute("aria-current");}}
-function resetReview(){tracedId=null;source="";items=[];filter="all";dirty=false;draftGenerated=false;reviewRevision=0;generatedRevision=-1;checks.clear();$("items").replaceChildren();$("review-empty").hidden=false;$("review-toolbar").hidden=true;$("review-notice").hidden=true;$("brief-empty").hidden=false;$("brief-content").hidden=true;$("output-area").hidden=true;$("evidence-preview").hidden=true;$("dirty-notice").hidden=true;$("request").removeAttribute("aria-invalid");$("draft").value="";step(1);updateCounts();announce("output-status","");announce("review-feedback","");}
+function resetReview(){
+  $("consent").checked=false;tracedId=null;source="";items=[];filter="all";dirty=false;truncated=false;draftGenerated=false;reviewRevision=0;generatedRevision=-1;checks.clear();
+  // Clear content, not merely hide it: prior client details must not survive in hidden DOM.
+  for(const id of ["items","source-highlight","evidence-offset","brief-summary","questions","checklist","review-notice"])$(id).replaceChildren();
+  $("review-empty").hidden=false;$("review-toolbar").hidden=true;$("review-notice").hidden=true;$("brief-empty").hidden=false;$("brief-content").hidden=true;$("output-area").hidden=true;$("evidence-preview").hidden=true;$("dirty-notice").hidden=true;
+  $("review-progress").textContent="0 reviewed";$("progress-fraction").textContent="0 / 0";$("review-meter").max=1;$("review-meter").value=0;$("deliverable-count").textContent="0/0";
+  $("request").removeAttribute("aria-invalid");$("draft").value="";$("client-draft").value="";$("client-export").open=false;step(1);updateCounts();syncDraftControls();announce("output-status","");announce("review-feedback","");
+}
+function startLocalSession(){
+  document.querySelector('input[value="local"]').checked=true;
+  $("consent-row").hidden=true;$("consent").checked=false;$("mode-label").textContent="Local analysis";
+}
 function confirmChange(){return !items.length||window.confirm("Replace the current reviewed brief? Unsaved edits will be lost.");}
-function confirmDiscard(){return !items.length&&!$("request").value.trim()||window.confirm("Replace this request and its current review? Unsaved edits will be lost.");}
+function confirmDiscard(){return !items.length&&!$("request").value.trim()||window.confirm("Clear this request, evidence, review and drafts from this workspace? Unsaved edits will be lost. Copied or downloaded files are not affected.");}
 function lockReviewControls(){for(const control of $("items").querySelectorAll("button,input,textarea,select"))control.disabled=dirty||busy;}
+function syncMobileDraftAction(){
+  const action=$("mobile-draft-action");
+  const needsDraft=items.length>0&&(!draftGenerated||generatedRevision!==reviewRevision);
+  const visible=window.innerWidth<=680&&mobileSection===1&&needsDraft&&!dirty&&!busy&&focusDraft.getAttribute("aria-pressed")!=="true";
+  action.hidden=!visible;action.disabled=!visible;
+  action.textContent=draftGenerated?"Update draft":"Create draft";
+  document.documentElement.classList.toggle("mobile-draft-action-visible",visible);
+}
+$("mobile-draft-action").addEventListener("click",()=>{if(!$("mobile-draft-action").disabled&&!$("generate").disabled)$("generate").click();});
 function syncDraftControls(){
   $("generate").disabled=busy||dirty||!items.length;
   const canExport=draftGenerated&&!dirty&&!busy&&generatedRevision===reviewRevision;
-  for(const id of ["copy-brief","download","copy-questions"])$(id).disabled=!canExport;
+  for(const id of ["copy-brief","download","copy-questions","copy-client","download-client"])$(id).disabled=!canExport;
   $("checklist").querySelectorAll("input").forEach(input=>input.disabled=!canExport);
+  syncMobileDraftAction();
 }
+function updateClientPreview(){if(draftGenerated)$("client-draft").value=makeClientBrief(items,{truncated,checkedIds:checks}).text;}
 function syncSourceState(){
   const before=dirty;dirty=Boolean(items.length&&$("request").value!==source);
   $("dirty-notice").hidden=!dirty;
@@ -67,12 +90,12 @@ function syncSourceState(){
   }
   lockReviewControls();syncDraftControls();
 }
-$("request").addEventListener("input",()=>{charCount();$("request").removeAttribute("aria-invalid");syncSourceState();});
-$("restore-source").addEventListener("click",()=>{$("request").value=source;charCount();syncSourceState();$("request").focus();});
-$("sample").addEventListener("click",()=>{if(busy||!confirmDiscard())return;setDraftFocus(false);resetReview();$("request").value=samples[$("sample-kind").value]||samples.bakery;charCount();announce("input-status","Example loaded. Analyze it, or edit it first.");$("request").focus();});
-$("reset").addEventListener("click",()=>{if(busy||!confirmDiscard())return;setDraftFocus(false);resetReview();$("request").value="";charCount();announce("input-status","New workspace ready.");$("request").focus();});
+$("request").addEventListener("input",()=>{$("consent").checked=false;charCount();$("request").removeAttribute("aria-invalid");syncSourceState();});
+$("restore-source").addEventListener("click",()=>{$("request").value=source;$("consent").checked=false;charCount();syncSourceState();$("request").focus();});
+$("sample").addEventListener("click",()=>{if(busy||!confirmDiscard())return;setDraftFocus(false);resetReview();startLocalSession();$("request").value=samples[$("sample-kind").value]||samples.bakery;charCount();announce("input-status","Example loaded. Analyze it, or edit it first.");$("request").focus();});
+$("reset").addEventListener("click",()=>{if(busy||!confirmDiscard())return;setDraftFocus(false);resetReview();startLocalSession();$("request").value="";charCount();announce("input-status","Previous workspace cleared. New local brief ready.");$("request").focus();});
 $("privacy-btn").addEventListener("click",()=>{const p=$("privacy-info");p.hidden=!p.hidden;$("privacy-btn").setAttribute("aria-expanded",String(!p.hidden));});
-document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener("change",()=>{$("consent-row").hidden=r.value!=="ai"||!r.checked;}));
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener("change",()=>{$("consent").checked=false;$("consent-row").hidden=r.value!=="ai"||!r.checked;}));
 async function loadConfig(){try{const r=await fetch("api/config",{cache:"no-store"});if(r.ok)config=await r.json();}catch{}const ai=document.querySelector('input[value="ai"]');ai.disabled=!config.aiAvailable;$("ai-status").textContent=config.aiAvailable?"Optional Gemini · consent required":"Not configured; local review works";if(!config.aiAvailable){document.querySelector('input[value="local"]').checked=true;$("consent-row").hidden=true;}}
 loadConfig();
 function updateCounts(){for(const s of ["all","confirmed","unclear","missing"])$("count-"+s).textContent=items.filter(i=>s==="all"||i.status===s).length;document.querySelectorAll("[data-filter]").forEach(b=>{const selected=b.dataset.filter===filter;b.classList.toggle("filter-active",selected);b.setAttribute("aria-pressed",String(selected));});}
@@ -104,12 +127,15 @@ function render(){
     const card=el("article","item"+(i.review==="rejected"?" rejected":""));card.dataset.status=i.status;card.dataset.itemId=i.id;card.classList.toggle("traced",i.id===tracedId);
     const top=el("div","item-top");const name=i.status==="confirmed"?(i.review==="approved"?"Confirmed":"Stated · review"):i.status==="unclear"?"Unclear":"Missing";
     top.append(el("span","badge "+i.status,name),el("span",i.review==="approved"?"reviewed-badge":"unreviewed-badge",i.review==="approved"?"✓ Approved":i.review==="rejected"?"Rejected":i.origin==="ai"?"AI suggestion":"Needs review"));card.append(top,el("div","item-cat",i.category),el("h3",null,i.value));
+    const evidenceLabel=!i.evidence?"No source quote · ask client":i.edited?"Edited interpretation · original quote":i.review==="approved"?"Source quote · human reviewed":i.review==="rejected"?"Source quote · rejected":"Source quote · not approval";
+    card.append(el("div","evidence-label"+(!i.evidence?" missing-evidence":""),evidenceLabel));
     if(i.evidence){const q=button("","quote",()=>evidence(i));q.append(el("strong",null,"Show exact source"),document.createTextNode("“"+i.evidence.quote+"”"));card.append(q);}
     card.append(el("p",null,i.reason)); if(i.contextOnly)card.append(el("p",null,"Context only — excluded from deliverables."));
     const acts=el("div","item-actions");
-    if(i.review==="rejected"||i.review==="approved"){acts.append(button("Undo review","undo",()=>{if(dirty)return; i.review="pending";refresh("Review undone.");}));if(i.review==="approved")acts.append(button("Edit","edit-item",()=>editForm(i,card)));}
+    if(i.review==="rejected"||i.review==="approved"){acts.append(button("Undo review","undo",()=>{if(dirty)return; i.review="pending";if(i.excluded&&!i.edited)i.status="unclear";refresh("Review undone.");}));if(i.review==="approved")acts.append(button("Edit","edit-item",()=>editForm(i,card)));}
     else {
       if(i.status==="confirmed"&&!i.excluded)acts.append(button("Approve quote","approve",()=>{if(dirty)return; i.review="approved";refresh("Requirement approved.");}));
+      if(canConfirmExclusion(i,source))acts.append(button("Confirm exclusion","approve",()=>{if(dirty||busy||!canConfirmExclusion(i,source))return;i.status="confirmed";i.review="approved";refresh("Exclusion confirmed. It stays outside the deliverables.");}));
       acts.append(button(i.status==="missing"?"Edit question":"Review / edit","edit-item",()=>editForm(i,card)),button("Reject","reject",()=>{if(dirty)return; i.review="rejected";refresh("Requirement rejected.");}));
     }
     card.append(acts);$("items").append(card);
@@ -129,22 +155,26 @@ $("analyze").addEventListener("click",async()=>{
  const useAI=document.querySelector('input[name="mode"]:checked')?.value==="ai";
  if(useAI&&!$("consent").checked){announce("input-status","Consent is required before sending text to a model.",true);return;}
  if(items.length&&!confirmChange())return;
+ if(useAI)$("consent").checked=false;
  busy=true;lockReviewControls();syncDraftControls();for(const id of ["analyze","sample","sample-kind","reset"])$(id).disabled=true;$("request").readOnly=true;announce("input-status",useAI?"Analyzing with optional AI…":"Reviewing source…");
  try {
    let result;
    if(useAI){try{const r=await fetch("api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,ai:true,consent:true}),signal:AbortSignal.timeout(17000)});if(!r.ok)throw new Error("Unavailable");result=await r.json();if(!Array.isArray(result.items))throw new Error("Invalid reply");}catch{result=analyzeLocal(text);result.notice="AI unavailable; local review shown.";}}
    else result=analyzeLocal(text);
-   resetReview();source=text;items=result.items;dirty=false;$("review-empty").hidden=true;$("review-toolbar").hidden=false;$("review-notice").hidden=false;$("review-notice").textContent=result.notice+(result.truncated?" Long request: only the first source segments were reviewed.":"");$("brief-empty").hidden=true;$("brief-content").hidden=false;$("generate").disabled=false;$("copy-brief").disabled=false;$("download").disabled=false;$("copy-questions").disabled=false;step(2);refresh();announce("input-status",items.length+" review items ready. Click a source quote to trace it.");$("review-title").focus({preventScroll:true});if(window.innerWidth<=680)$("review-panel").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});$("mode-label").textContent=result.mode==="ai-assisted"?"AI + evidence review":"Local analysis";
+   resetReview();source=text;items=result.items;dirty=false;truncated=Boolean(result.truncated);$("review-empty").hidden=true;$("review-toolbar").hidden=false;$("review-notice").hidden=false;$("review-notice").textContent=result.notice+(result.truncated?" Long request: only the first source segments were reviewed.":"");$("brief-empty").hidden=true;$("brief-content").hidden=false;$("generate").disabled=false;$("copy-brief").disabled=false;$("download").disabled=false;$("copy-questions").disabled=false;step(2);refresh();announce("input-status",items.length+" review items ready. Click a source quote to trace it.");$("review-title").focus({preventScroll:true});if(window.innerWidth<=680)$("review-panel").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});$("mode-label").textContent=result.mode==="ai-assisted"?"AI + evidence review":"Local analysis";
  }catch{announce("input-status","Could not analyze this request. Please try again.",true);}finally{busy=false;for(const id of ["analyze","sample","sample-kind","reset"])$(id).disabled=false;$("request").readOnly=false;lockReviewControls();syncDraftControls();}
 });
-$("generate").addEventListener("click",()=>{if(busy||dirty||!items.length)return;if(draftGenerated&&!window.confirm("Regenerate and replace your edited draft?"))return;const output=makeBrief(items,source);$("draft").value=output.text;$("output-area").hidden=false;draftGenerated=true;generatedRevision=reviewRevision;$("copy-brief").disabled=false;$("download").disabled=false;$("copy-questions").disabled=false;step(3);const list=$("checklist");list.replaceChildren();checks.clear();for(const i of output.deliverables){const label=el("label","check-label");const input=el("input");input.type="checkbox";input.addEventListener("change",()=>{if(generatedRevision!==reviewRevision||dirty){input.checked=checks.has(i.id);announce("output-status","Regenerate the brief before changing its checklist.",true);return;}
+$("generate").addEventListener("click",()=>{if(busy||dirty||!items.length)return;if(draftGenerated&&!window.confirm("Regenerate and replace your edited draft?"))return;const output=makeBrief(items,source,{truncated});$("draft").value=output.text;$("output-area").hidden=false;draftGenerated=true;generatedRevision=reviewRevision;$("copy-brief").disabled=false;$("download").disabled=false;$("copy-questions").disabled=false;step(3);const list=$("checklist");list.replaceChildren();checks.clear();for(const i of output.deliverables){const label=el("label","check-label");const input=el("input");input.type="checkbox";input.addEventListener("change",()=>{if(generatedRevision!==reviewRevision||dirty){input.checked=checks.has(i.id);announce("output-status","Regenerate the brief before changing its checklist.",true);return;}
       input.checked?checks.add(i.id):checks.delete(i.id);
       $("deliverable-count").textContent=checks.size+"/"+output.deliverables.length;
       const old=(input.checked?"[ ] ":"[x] ")+i.value;
       const next=(input.checked?"[x] ":"[ ] ")+i.value;
       const lines=$("draft").value.split("\n"),positions=lines.map((v,n)=>v===old?n:-1).filter(n=>n>=0);
       if(positions.length===1){lines[positions[0]]=next;$("draft").value=lines.join("\n");}
-      else { input.checked=!input.checked; if(input.checked)checks.add(i.id);else checks.delete(i.id);$("deliverable-count").textContent=checks.size+"/"+output.deliverables.length;announce("output-status","This checklist line was edited or duplicated in the draft. Adjust it manually or regenerate.",true); }});label.append(input,document.createTextNode(i.value));list.append(label);}if(!output.deliverables.length)list.append(el("p","mini-empty","No human-approved deliverables yet."));$("deliverable-count").textContent="0/"+output.deliverables.length;const qs=$("questions");qs.replaceChildren();for(const q of output.questions){const li=el("li",null,q.question);li.append(el("small",null,q.why));qs.append(li);}if(!output.questions.length)qs.append(el("li","mini-empty","No unresolved decision categories."));announce("output-status","Draft generated. Edit or copy it. Unapproved items remain open.");$("draft").focus();$("draft").setSelectionRange(0,0);$("draft").scrollTop=0;});
-async function copyText(text,label){if(dirty||generatedRevision!==reviewRevision){announce("output-status","Regenerate the draft before exporting.",true);return;}try{await navigator.clipboard.writeText(text);announce("output-status",label+" copied.");}catch{ const ta=el("textarea");ta.value=text;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand("copy");}catch{}ta.remove();if(ok)announce("output-status",label+" copied.");else announce("output-status","Copy blocked by browser. Select the draft text manually.",true);}}
-$("copy-brief").addEventListener("click",()=>copyText($("draft").value,"Brief"));$("copy-questions").addEventListener("click",()=>copyText(questionsFor(items).map((q,n)=>(n+1)+". "+q.question).join("\n"),"Questions"));$("download").addEventListener("click",()=>{if(dirty||generatedRevision!==reviewRevision)return;const url=URL.createObjectURL(new Blob([$("draft").value],{type:"text/plain;charset=utf-8"}));const a=el("a");a.href=url;a.download="BriefReady-draft.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce("output-status","Draft file prepared.");});
+      else { input.checked=!input.checked; if(input.checked)checks.add(i.id);else checks.delete(i.id);$("deliverable-count").textContent=checks.size+"/"+output.deliverables.length;announce("output-status","This checklist line was edited or duplicated in the draft. Adjust it manually or regenerate.",true); }updateClientPreview();});label.append(input,document.createTextNode(i.value));list.append(label);}if(!output.deliverables.length)list.append(el("p","mini-empty","No human-approved deliverables yet."));$("deliverable-count").textContent="0/"+output.deliverables.length;const qs=$("questions");qs.replaceChildren();for(const q of output.questions){const li=el("li",null,q.question);li.append(el("small",null,q.why));qs.append(li);}if(!output.questions.length)qs.append(el("li","mini-empty","No unresolved decision categories."));updateClientPreview();syncDraftControls();announce("output-status",truncated?"Partial draft generated. Split the request and review the remaining source before sharing.":"Draft generated. Edit or copy it. Unapproved items remain open.",truncated);$("draft").focus();$("draft").setSelectionRange(0,0);$("draft").scrollTop=0;});
+async function copyText(text,label){if(dirty||busy||!draftGenerated||generatedRevision!==reviewRevision){announce("output-status","Regenerate the draft before exporting.",true);return;}try{await navigator.clipboard.writeText(text);announce("output-status",label+" copied.");}catch{ const ta=el("textarea");ta.value=text;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand("copy");}catch{}ta.remove();if(ok)announce("output-status",label+" copied.");else announce("output-status","Copy blocked by browser. Select the draft text manually.",true);}}
+$("copy-brief").addEventListener("click",()=>copyText($("draft").value,"Brief"));$("copy-questions").addEventListener("click",()=>copyText(questionsFor(items).map((q,n)=>(n+1)+". "+q.question).join("\n"),"Questions"));function downloadText(text,filename,label){if(dirty||busy||!draftGenerated||generatedRevision!==reviewRevision)return;const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const a=el("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce("output-status",label+" file prepared.");}
+$("download").addEventListener("click",()=>downloadText($("draft").value,"BriefReady-draft.txt","Draft"));
+$("copy-client").addEventListener("click",()=>copyText($("client-draft").value,"Client brief"));
+$("download-client").addEventListener("click",()=>downloadText($("client-draft").value,"BriefReady-client-brief.txt","Client brief"));
 charCount();updateCounts();step(1);

@@ -1,0 +1,306 @@
+[
+  {
+    "name": "unknown budget",
+    "input": "Build a website. Budget is unknown.",
+    "items": [
+      {
+        "value": "Build a website.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      },
+      {
+        "value": "Budget is unknown.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": false
+      }
+    ],
+    "deliverables": [
+      "Build a website."
+    ],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "Who owns hosting, maintenance and administrative access after handoff?",
+      "Who supplies and approves text, images, assets and content?",
+      "Who will use the product, and what do they need to achieve?"
+    ]
+  },
+  {
+    "name": "budget undecided",
+    "input": "Build a website. The budget is to be discussed.",
+    "items": [
+      {
+        "value": "Build a website.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      },
+      {
+        "value": "The budget is to be discussed.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": false
+      }
+    ],
+    "deliverables": [
+      "Build a website."
+    ],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "Who owns hosting, maintenance and administrative access after handoff?",
+      "Who supplies and approves text, images, assets and content?",
+      "Who will use the product, and what do they need to achieve?"
+    ]
+  },
+  {
+    "name": "open login",
+    "input": "We still need a decision on login.",
+    "items": [
+      {
+        "value": "We still need a decision on login.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      }
+    ],
+    "deliverables": [
+      "We still need a decision on login."
+    ],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What budget or estimate range has the client approved?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "What is the primary outcome, and who is the intended audience?",
+      "Who owns hosting, maintenance and administrative access after handoff?",
+      "Who supplies and approves text, images, assets and content?",
+      "Who will use the product, and what do they need to achieve?"
+    ]
+  },
+  {
+    "name": "existing website",
+    "input": "A website already exists. Need a mobile app.",
+    "items": [
+      {
+        "value": "A website already exists.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      },
+      {
+        "value": "Need a mobile app.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      }
+    ],
+    "deliverables": [
+      "A website already exists.",
+      "Need a mobile app."
+    ],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What budget or estimate range has the client approved?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "Who owns hosting, maintenance and administrative access after handoff?",
+      "Who supplies and approves text, images, assets and content?",
+      "Who will use the product, and what do they need to achieve?"
+    ]
+  },
+  {
+    "name": "audience",
+    "input": "Our app is for students.",
+    "items": [
+      {
+        "value": "Our app is for students.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      }
+    ],
+    "deliverables": [
+      "Our app is for students."
+    ],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What budget or estimate range has the client approved?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "Who owns hosting, maintenance and administrative access after handoff?",
+      "Who supplies and approves text, images, assets and content?"
+    ]
+  },
+  {
+    "name": "client assets",
+    "input": "The client sends brand assets.",
+    "items": [
+      {
+        "value": "The client sends brand assets.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      }
+    ],
+    "deliverables": [
+      "The client sends brand assets."
+    ],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What budget or estimate range has the client approved?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "Who owns hosting, maintenance and administrative access after handoff?"
+    ]
+  },
+  {
+    "name": "designer responsibility",
+    "input": "The designer will handle the logo.",
+    "items": [
+      {
+        "value": "The designer will handle the logo.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      }
+    ],
+    "deliverables": [
+      "The designer will handle the logo."
+    ],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What budget or estimate range has the client approved?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "Who owns hosting, maintenance and administrative access after handoff?",
+      "Who supplies and approves text, images, assets and content?",
+      "Who will use the product, and what do they need to achieve?"
+    ]
+  },
+  {
+    "name": "positive and context",
+    "input": "We need a website, but the client will provide all content.",
+    "items": [
+      {
+        "value": "We need a website, but the client will provide all content.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": true,
+        "deliverableCandidate": false
+      }
+    ],
+    "deliverables": [],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What budget or estimate range has the client approved?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "What is the primary outcome, and who is the intended audience?",
+      "Which exact deliverables, features and boundaries are in scope?",
+      "Who owns hosting, maintenance and administrative access after handoff?"
+    ]
+  },
+  {
+    "name": "positive after exclusion",
+    "input": "No payment gateway, but include a contact form.",
+    "items": [
+      {
+        "value": "No payment gateway, but include a contact form.",
+        "status": "unclear",
+        "excluded": true,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      }
+    ],
+    "deliverables": [],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What budget or estimate range has the client approved?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "What is the primary outcome, and who is the intended audience?",
+      "Which exact deliverables, features and boundaries are in scope?",
+      "Who owns hosting, maintenance and administrative access after handoff?",
+      "Who supplies and approves text, images, assets and content?",
+      "Who will use the product, and what do they need to achieve?"
+    ]
+  },
+  {
+    "name": "replacement",
+    "input": "Do not build a website, create a mobile app instead.",
+    "items": [
+      {
+        "value": "Do not build a website, create a mobile app instead.",
+        "status": "unclear",
+        "excluded": true,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      }
+    ],
+    "deliverables": [],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What budget or estimate range has the client approved?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "What is the primary outcome, and who is the intended audience?",
+      "Which exact deliverables, features and boundaries are in scope?",
+      "Who owns hosting, maintenance and administrative access after handoff?",
+      "Who supplies and approves text, images, assets and content?",
+      "Who will use the product, and what do they need to achieve?"
+    ]
+  },
+  {
+    "name": "safe question",
+    "input": "Password: fake-credential-123. Build a website.",
+    "items": [
+      {
+        "value": "Password: fake-credential-123.",
+        "status": "unclear",
+        "excluded": true,
+        "contextOnly": false,
+        "deliverableCandidate": false
+      },
+      {
+        "value": "Build a website.",
+        "status": "confirmed",
+        "excluded": false,
+        "contextOnly": false,
+        "deliverableCandidate": true
+      }
+    ],
+    "deliverables": [
+      "Build a website."
+    ],
+    "questions": [
+      "How many pages, screens or items are required, and what is explicitly out of scope?",
+      "What budget or estimate range has the client approved?",
+      "What checks will make the client accept the delivery, and who approves it?",
+      "What is the agreed delivery date, including any milestones?",
+      "Who owns hosting, maintenance and administrative access after handoff?",
+      "Who supplies and approves text, images, assets and content?",
+      "Who will use the product, and what do they need to achieve?",
+      "Can you clarify: Password: fake-credential-123.?"
+    ]
+  },
+  {
+    "name": "edited missing question",
+    "custom": "Can we launch before 15 May? Please confirm the date.",
+    "appearsInQuestions": false
+  }
+]

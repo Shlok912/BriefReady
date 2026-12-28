@@ -1,0 +1,24 @@
+[
+  {
+    "viewport": "desktop",
+    "client_projection": true,
+    "no_raw_or_sensitive_appendix": true,
+    "internal_unchanged": true,
+    "checklist_synced": true,
+    "clipboard_and_download_exact": true,
+    "stale_review_and_source_locked": true,
+    "no_overflow": true,
+    "page_errors": []
+  },
+  {
+    "viewport": "mobile",
+    "client_projection": true,
+    "no_raw_or_sensitive_appendix": true,
+    "internal_unchanged": true,
+    "checklist_synced": true,
+    "clipboard_and_download_exact": true,
+    "stale_review_and_source_locked": true,
+    "no_overflow": true,
+    "page_errors": []
+  }
+]

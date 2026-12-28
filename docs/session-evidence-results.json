@@ -1,0 +1,28 @@
+[
+  {
+    "viewport": "desktop",
+    "quote_vs_approval": true,
+    "missing_quote_label": true,
+    "manual_interpretation_label": true,
+    "cancel_preserves": true,
+    "reset_removes_hidden_dom": true,
+    "no_local_or_session_storage": true,
+    "new_sample_clean": true,
+    "page_errors": []
+  },
+  {
+    "viewport": "mobile",
+    "quote_vs_approval": true,
+    "missing_quote_label": true,
+    "manual_interpretation_label": true,
+    "cancel_preserves": true,
+    "reset_removes_hidden_dom": true,
+    "no_local_or_session_storage": true,
+    "new_sample_clean": true,
+    "page_errors": []
+  },
+  {
+    "mock_optional_ai_reset": true,
+    "provider_calls": 0
+  }
+]

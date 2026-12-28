@@ -1,0 +1,464 @@
+[
+  {
+    "viewport": "desktop",
+    "skip_targets_main": false,
+    "theme_checks": [
+      {
+        "theme": "light",
+        "sampled_text_count": 134,
+        "minimum_text_ratio": 2.6807080465450963,
+        "text_failures": [
+          {
+            "selector": ".badge",
+            "txt": "Unclear",
+            "rejected": true,
+            "ratio": 2.7449217241058066
+          },
+          {
+            "selector": ".unreviewed-badge",
+            "txt": "Rejected",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".item-cat",
+            "txt": "Other requirement",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".item-cat",
+            "txt": "Project goal",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".item p",
+            "txt": "Vague, conditional or relative wording; ",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".item p",
+            "txt": "Exact source phrase; approve it only if ",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".quote strong",
+            "txt": "Show exact source",
+            "rejected": true,
+            "ratio": 3.2687837168693545
+          },
+          {
+            "selector": ".evidence-label",
+            "txt": "Source quote \u00b7 rejected",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".evidence-label",
+            "txt": "Source quote \u00b7 human reviewed",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".privacy-info",
+            "txt": "Private by default. Your text is held in",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".item-actions button:not(:disabled)",
+            "txt": "Undo review",
+            "rejected": true,
+            "ratio": 3.4208375849324923
+          }
+        ],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 1.219316468492168,
+        "field_failures": [
+          {
+            "selector": "#request",
+            "ratio": 1.219316468492168
+          },
+          {
+            "selector": "#draft",
+            "ratio": 1.2998032567509588
+          },
+          {
+            "selector": "#client-draft",
+            "ratio": 1.2974353286364368
+          },
+          {
+            "selector": "#sample-kind",
+            "ratio": 1.219316468492168
+          }
+        ]
+      },
+      {
+        "theme": "dark",
+        "sampled_text_count": 134,
+        "minimum_text_ratio": 4.495037285877509,
+        "text_failures": [
+          {
+            "selector": ".unreviewed-badge",
+            "txt": "Rejected",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          },
+          {
+            "selector": ".item-cat",
+            "txt": "Other requirement",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          },
+          {
+            "selector": ".item p",
+            "txt": "Vague, conditional or relative wording; ",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          },
+          {
+            "selector": ".evidence-label",
+            "txt": "Source quote \u00b7 rejected",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          }
+        ],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 1.5982885133793558,
+        "field_failures": [
+          {
+            "selector": "#request",
+            "ratio": 1.5982885133793558
+          },
+          {
+            "selector": "#draft",
+            "ratio": 1.6606020408850808
+          },
+          {
+            "selector": "#client-draft",
+            "ratio": 1.6022565219048712
+          },
+          {
+            "selector": "#sample-kind",
+            "ratio": 1.5982885133793558
+          }
+        ]
+      }
+    ],
+    "keyboard_controls_sampled": 59,
+    "obscured_focus": [],
+    "body_breaks": 1,
+    "page_errors": []
+  },
+  {
+    "viewport": "small-mobile",
+    "skip_targets_main": false,
+    "theme_checks": [
+      {
+        "theme": "light",
+        "sampled_text_count": 137,
+        "minimum_text_ratio": 2.6807080465450963,
+        "text_failures": [
+          {
+            "selector": ".badge",
+            "txt": "Unclear",
+            "rejected": true,
+            "ratio": 2.7449217241058066
+          },
+          {
+            "selector": ".unreviewed-badge",
+            "txt": "Rejected",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".item-cat",
+            "txt": "Other requirement",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".item-cat",
+            "txt": "Project goal",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".item p",
+            "txt": "Vague, conditional or relative wording; ",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".item p",
+            "txt": "Exact source phrase; approve it only if ",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".quote strong",
+            "txt": "Show exact source",
+            "rejected": true,
+            "ratio": 3.2687837168693545
+          },
+          {
+            "selector": ".evidence-label",
+            "txt": "Source quote \u00b7 rejected",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".evidence-label",
+            "txt": "Source quote \u00b7 human reviewed",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".privacy-info",
+            "txt": "Private by default. Your text is held in",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".item-actions button:not(:disabled)",
+            "txt": "Undo review",
+            "rejected": true,
+            "ratio": 3.4208375849324923
+          }
+        ],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 1.219316468492168,
+        "field_failures": [
+          {
+            "selector": "#request",
+            "ratio": 1.219316468492168
+          },
+          {
+            "selector": "#draft",
+            "ratio": 1.2998032567509588
+          },
+          {
+            "selector": "#client-draft",
+            "ratio": 1.2974353286364368
+          },
+          {
+            "selector": "#sample-kind",
+            "ratio": 1.219316468492168
+          }
+        ]
+      },
+      {
+        "theme": "dark",
+        "sampled_text_count": 137,
+        "minimum_text_ratio": 4.495037285877509,
+        "text_failures": [
+          {
+            "selector": ".unreviewed-badge",
+            "txt": "Rejected",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          },
+          {
+            "selector": ".item-cat",
+            "txt": "Other requirement",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          },
+          {
+            "selector": ".item p",
+            "txt": "Vague, conditional or relative wording; ",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          },
+          {
+            "selector": ".evidence-label",
+            "txt": "Source quote \u00b7 rejected",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          }
+        ],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 1.5982885133793558,
+        "field_failures": [
+          {
+            "selector": "#request",
+            "ratio": 1.5982885133793558
+          },
+          {
+            "selector": "#draft",
+            "ratio": 1.6606020408850808
+          },
+          {
+            "selector": "#client-draft",
+            "ratio": 1.6022565219048712
+          },
+          {
+            "selector": "#sample-kind",
+            "ratio": 1.5982885133793558
+          }
+        ]
+      }
+    ],
+    "keyboard_controls_sampled": 59,
+    "obscured_focus": [],
+    "body_breaks": 1,
+    "page_errors": []
+  },
+  {
+    "viewport": "mobile",
+    "skip_targets_main": false,
+    "theme_checks": [
+      {
+        "theme": "light",
+        "sampled_text_count": 137,
+        "minimum_text_ratio": 2.6807080465450963,
+        "text_failures": [
+          {
+            "selector": ".badge",
+            "txt": "Unclear",
+            "rejected": true,
+            "ratio": 2.7449217241058066
+          },
+          {
+            "selector": ".unreviewed-badge",
+            "txt": "Rejected",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".item-cat",
+            "txt": "Other requirement",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".item-cat",
+            "txt": "Project goal",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".item p",
+            "txt": "Vague, conditional or relative wording; ",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".item p",
+            "txt": "Exact source phrase; approve it only if ",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".quote strong",
+            "txt": "Show exact source",
+            "rejected": true,
+            "ratio": 3.2687837168693545
+          },
+          {
+            "selector": ".evidence-label",
+            "txt": "Source quote \u00b7 rejected",
+            "rejected": true,
+            "ratio": 2.6807080465450963
+          },
+          {
+            "selector": ".evidence-label",
+            "txt": "Source quote \u00b7 human reviewed",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".privacy-info",
+            "txt": "Private by default. Your text is held in",
+            "rejected": false,
+            "ratio": 4.331943819631262
+          },
+          {
+            "selector": ".item-actions button:not(:disabled)",
+            "txt": "Undo review",
+            "rejected": true,
+            "ratio": 3.4208375849324923
+          }
+        ],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 1.219316468492168,
+        "field_failures": [
+          {
+            "selector": "#request",
+            "ratio": 1.219316468492168
+          },
+          {
+            "selector": "#draft",
+            "ratio": 1.2998032567509588
+          },
+          {
+            "selector": "#client-draft",
+            "ratio": 1.2974353286364368
+          },
+          {
+            "selector": "#sample-kind",
+            "ratio": 1.219316468492168
+          }
+        ]
+      },
+      {
+        "theme": "dark",
+        "sampled_text_count": 137,
+        "minimum_text_ratio": 4.495037285877509,
+        "text_failures": [
+          {
+            "selector": ".unreviewed-badge",
+            "txt": "Rejected",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          },
+          {
+            "selector": ".item-cat",
+            "txt": "Other requirement",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          },
+          {
+            "selector": ".item p",
+            "txt": "Vague, conditional or relative wording; ",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          },
+          {
+            "selector": ".evidence-label",
+            "txt": "Source quote \u00b7 rejected",
+            "rejected": true,
+            "ratio": 4.495037285877509
+          }
+        ],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 1.5982885133793558,
+        "field_failures": [
+          {
+            "selector": "#request",
+            "ratio": 1.5982885133793558
+          },
+          {
+            "selector": "#draft",
+            "ratio": 1.6606020408850808
+          },
+          {
+            "selector": "#client-draft",
+            "ratio": 1.6022565219048712
+          },
+          {
+            "selector": "#sample-kind",
+            "ratio": 1.5982885133793558
+          }
+        ]
+      }
+    ],
+    "keyboard_controls_sampled": 59,
+    "obscured_focus": [],
+    "body_breaks": 1,
+    "page_errors": []
+  }
+]

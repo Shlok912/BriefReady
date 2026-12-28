@@ -1,0 +1,20 @@
+[
+  {
+    "viewport": "desktop",
+    "whole_conditional_evidence": true,
+    "tentative_price_open": true,
+    "background_not_deliverable": true,
+    "explicit_scope_deliverable": true,
+    "client_export_safe": true,
+    "page_errors": []
+  },
+  {
+    "viewport": "mobile",
+    "whole_conditional_evidence": true,
+    "tentative_price_open": true,
+    "background_not_deliverable": true,
+    "explicit_scope_deliverable": true,
+    "client_export_safe": true,
+    "page_errors": []
+  }
+]

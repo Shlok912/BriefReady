@@ -5,10 +5,10 @@ import os,json
 out=Path(__file__).resolve().parents[1]/"docs"
 results=[]
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=os.environ["BRIEFREADY_CHROMIUM"],headless=True)
+    browser=p.chromium.launch(executable_path=os.environ.get("BRIEFREADY_CHROMIUM"),headless=True)
     for w,h in [(320,640),(390,844),(768,1024),(1024,768),(1440,900),(1920,1080)]:
         page=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
-        page.goto("http://127.0.0.1:3187/")
+        page.goto(os.environ.get("BRIEFREADY_TEST_URL","http://127.0.0.1:3187/"))
         page.get_by_role("button",name="Try a sample").click()
         page.get_by_role("button",name="Analyze request").click()
         page.locator(".item").first.wait_for()

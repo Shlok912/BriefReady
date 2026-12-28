@@ -1,5 +1,5 @@
 # BriefReady workbench: design references
-Reviewed December 28, 2026 after Shlok rejected the prior purple/marketing-style design.
+Reviewed December 28, 2026 after initial design feedback.
 
 - Plane: https://github.com/makeplane/plane and https://docs.plane.so/work-items/work-item-details and https://docs.plane.so/core-concepts/issues/layouts. Adopt the idea of an immediately scannable list with a contextual detail pane; do not copy assets, branding, or code.
 - Outline: https://github.com/outline/outline and https://www.getoutline.com/. Keep the document itself central while editing, with an optional focus view. The BriefReady editor remains editable plain text, not a rich-text editor.

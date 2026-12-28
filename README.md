@@ -7,6 +7,17 @@ explicit human review before appearing under confirmed requirements.
 
 ## Try the product
 
+[Live public demo](https://shlok912.github.io/BriefReady/) — browser-local, no account or model key. This repository snapshot contains v0.2.7; the hosted version may briefly lag during a release. Click Try a sample, Analyze request, trace a source quote, approve an item and Generate draft.
+
+### What's improved in v0.2.7
+
+- Evidence-linked review distinguishes original quotes, human approval, edited interpretation and missing source; tentative and conditional scope stays open.
+- Separate client-facing export and editable internal evidence report. Reviewed constraints and client context never become deliverables.
+- Mobile draft shortcut, one-action review of certain exact exclusions, readable light/dark contrast, keyboard navigation, and clear new-session reset.
+- Reproducible local QA with three synthetic regression suites and real browser flows. No external AI provider or account is needed for the demo.
+
+The client preview is derived from approved items and open questions, not manual report edits. Review and redact all exports before sharing.
+
 Requires Node.js 20+ (tested on Node.js 24). No npm dependencies or account
 required. In this folder:
 
@@ -22,7 +33,7 @@ review edits block stale drafts from being copied until regenerated.
 
 An optional portable `exports/BriefReady-Round2-Offline-Preview.html` runs
 the same local review workflow in an ordinary browser without a web server.
-No internet or model required. It is a personal QA file, not a deployed entry.
+No internet or model required. The same file is suitable for static-only hosting.
 
 ## Architecture
 
@@ -38,8 +49,7 @@ No internet or model required. It is a personal QA file, not a deployed entry.
   Configure a supported model for the specific account via `GEMINI_MODEL` and
   `GEMINI_API_KEY`; do not commit keys. The adapter's response, exact source
   offsets, schema-like constraints, request size, timeout, concurrent request
-  and in-process per-hour cap are checked. No key is enabled in the current
-  private test build. The mock-tested adapter has **not** been validated against
+  and in-process per-hour cap are checked. No key is enabled in this snapshot or the static demo. The mock-tested adapter has **not** been validated against
   a live model. Public output with sensitive data or spend enabled needs further
   user authorization and provider-specific rate/budget controls. Google terms:
   https://ai.google.dev/gemini-api/docs/terms and models
@@ -56,13 +66,32 @@ npm run benchmark
 node tests/make_offline.mjs
 ```
 
-The browser tests use Python Playwright and Chromium; installation/setup is
-independent of the app. Point `BRIEFREADY_CHROMIUM` to your trusted browser
-binary. Start the server at localhost:3187 for `tests/browser_smoke.py`, then
-run that script; `tests/offline_smoke.py` tests the portable file. Screenshots
-and results were produced with a local verified Debian Chromium Headless Shell
-package; no physical phone or laptop was tested. Don't disable user's OS
-security. Browser tooling is not bundled.
+### Reproduce the complete acceptance check
+
+With Node.js 20+ and Python 3.10+ installed, from a fresh checkout or extracted source:
+
+```sh
+python -m pip install -r tests/requirements-qa.txt
+python -m playwright install chromium
+python tests/qa.py
+```
+
+The one-time browser installation requires internet; no downloads or live AI calls occur
+inside the QA runner. On Linux, install Chromium system dependencies if prompted by
+Playwright. Alternatively set `BRIEFREADY_CHROMIUM` to a trusted, compatible executable
+(e.g. from your OS package manager). This skips the Playwright Chromium download.
+On Windows use `py` instead of `python` if that is how Python is installed.
+Do not use `python -O`; the browser smoke tests rely on assertions.
+
+The runner disables the provider key, uses a free loopback port, checks the Node unit
+suite, three synthetic regression suites, nine hosted-browser flow suites and the
+regenerated offline HTML. It verifies that the committed offline export matches
+the rebuilt bytes, stops the server on failure or completion, and returns a nonzero
+exit code for any failed gate. See `.qa/report.json` and step logs in `.qa/`.
+Fixture outputs and screenshots are refreshed in `docs/` (run in a disposable
+checkout if preserving previous evidence). The report records the input source
+hash, version and test results. It is not a signed attestation. This same command
+can be used as a CI gate; the optional workflow template in docs/qa-workflow.example.yml is provided for review, not activated. No remote CI execution is claimed.
 
 ## Current limitations and staged roadmap
 
@@ -70,8 +99,7 @@ Local classification is heuristic, not a substitute for clarification.
 The synthetic benchmark checks exact quotation and hand-labelled omissions,
 not semantic correctness across the world; no user interviews or real-world
 impact results are claimed. Optional AI not configured for live use.
-Full production deployment, public repo, public-view PDF and form submission
-are not done; user specifically requested iterative review before submitting.
+The static demo is local-only. Full production AI deployment and independently observed real-user results remain pending.
 
 Round 3 commitments carried over from the original plan:
 1. Structured conflict/evidence resolution across requirements (beyond current
@@ -85,8 +113,7 @@ Round 3 commitments carried over from the original plan:
 
 Original Round 1 proposal, research and permitted plan were completed Dec25.
 Implementation started Dec28 after 10:00 IST, inside Round 2. This project
-contains AI-assisted original code with ChatGPT/Anya and independent Astra 6.2
-review. No prior finished app reused. Human participant must personally review
+contains AI-assisted original code with ChatGPT/Anya; independent reviews used Astra 6.2, separate ChatGPT review agents, and the GitHub Copilot Fusion read-only critique. The human participant reviews the work and makes submission decisions. No prior finished app reused. Human participant must personally review
 the functionality and accurately disclose contributions, model usage and
 limitations. No fake development timestamps, interview results or ranking claims.
 
@@ -109,5 +136,4 @@ HOST=0.0.0.0 only in a trusted hosting environment behind HTTPS, and use the
 allowlisted server paths rather than exposing the project filesystem.
 
 See [security verification](docs/SECURITY-VERIFICATION.md) for actual checks,
-scope and limitations. The offline preview is a local review artifact rather
-than a public deployed site.
+scope and limitations. The offline file can also serve as a static local-only demo. See [release notes](docs/RELEASE-NOTES-V027.md) for the cumulative improvements and verification scope.

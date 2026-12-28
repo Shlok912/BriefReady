@@ -1,0 +1,8 @@
+{
+  "source-highlight": true,
+  "evidence-offset": true,
+  "brief-summary": true,
+  "questions": true,
+  "checklist": true,
+  "review-notice": true
+}

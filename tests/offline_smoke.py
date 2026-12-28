@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright,expect
 import os,json
 p=Path(__file__).resolve().parents[1]/"exports"/"BriefReady-Round2-Offline-Preview.html"
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=os.environ.get("BRIEFREADY_CHROMIUM","/usr/bin/chromium"),headless=True)
+    browser=pw.chromium.launch(executable_path=os.environ.get("BRIEFREADY_CHROMIUM"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":844})
     errors=[]; remote=[]
     page.on("pageerror",lambda e:errors.append(str(e)))

@@ -1,0 +1,21 @@
+[
+  {
+    "viewport": "desktop",
+    "custom_question_consistent": true,
+    "redacted_question_export": true,
+    "partial_review_export": true,
+    "page_errors": []
+  },
+  {
+    "viewport": "mobile",
+    "custom_question_consistent": true,
+    "redacted_question_export": true,
+    "partial_review_export": false,
+    "page_errors": []
+  },
+  {
+    "mock_consent_each_request": true,
+    "provider_calls": 0,
+    "intercepted_mock_calls": 2
+  }
+]

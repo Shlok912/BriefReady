@@ -1,0 +1,89 @@
+[
+  {
+    "viewport": "desktop",
+    "skip_targets_main": true,
+    "mobile_shortcut_focus": true,
+    "theme_checks": [
+      {
+        "theme": "light",
+        "sampled_text_count": 134,
+        "minimum_text_ratio": 5.086530848629383,
+        "text_failures": [],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 3.570674893910069,
+        "field_failures": []
+      },
+      {
+        "theme": "dark",
+        "sampled_text_count": 134,
+        "minimum_text_ratio": 5.7613463858477845,
+        "text_failures": [],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 4.560624433739015,
+        "field_failures": []
+      }
+    ],
+    "keyboard_controls_sampled": 59,
+    "obscured_focus": [],
+    "body_breaks": 1,
+    "page_errors": []
+  },
+  {
+    "viewport": "small-mobile",
+    "skip_targets_main": true,
+    "mobile_shortcut_focus": true,
+    "theme_checks": [
+      {
+        "theme": "light",
+        "sampled_text_count": 137,
+        "minimum_text_ratio": 5.086530848629383,
+        "text_failures": [],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 3.570674893910069,
+        "field_failures": []
+      },
+      {
+        "theme": "dark",
+        "sampled_text_count": 137,
+        "minimum_text_ratio": 5.7613463858477845,
+        "text_failures": [],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 4.560624433739015,
+        "field_failures": []
+      }
+    ],
+    "keyboard_controls_sampled": 59,
+    "obscured_focus": [],
+    "body_breaks": 1,
+    "page_errors": []
+  },
+  {
+    "viewport": "mobile",
+    "skip_targets_main": true,
+    "mobile_shortcut_focus": true,
+    "theme_checks": [
+      {
+        "theme": "light",
+        "sampled_text_count": 137,
+        "minimum_text_ratio": 5.086530848629383,
+        "text_failures": [],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 3.570674893910069,
+        "field_failures": []
+      },
+      {
+        "theme": "dark",
+        "sampled_text_count": 137,
+        "minimum_text_ratio": 5.7613463858477845,
+        "text_failures": [],
+        "sampled_field_count": 4,
+        "minimum_field_border_ratio": 4.560624433739015,
+        "field_failures": []
+      }
+    ],
+    "keyboard_controls_sampled": 59,
+    "obscured_focus": [],
+    "body_breaks": 1,
+    "page_errors": []
+  }
+]

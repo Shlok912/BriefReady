@@ -5,11 +5,11 @@ import os,json
 OUT=Path(__file__).resolve().parents[1]/"docs"
 results=[]
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=os.environ["BRIEFREADY_CHROMIUM"],headless=True)
+    browser=p.chromium.launch(executable_path=os.environ.get("BRIEFREADY_CHROMIUM"),headless=True)
     for w,h,name in [(1440,900,"desktop"),(390,844,"mobile")]:
         page=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
         errors=[];page.on("pageerror",lambda error:errors.append(str(error)))
-        page.goto("http://127.0.0.1:3187/")
+        page.goto(os.environ.get("BRIEFREADY_TEST_URL","http://127.0.0.1:3187/"))
         page.locator("#analyze").focus();page.keyboard.press("Enter")
         expect(page.locator("#request")).to_be_focused()
         expect(page.locator("#request")).to_have_attribute("aria-invalid","true")
