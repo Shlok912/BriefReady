@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bGQYRCp+Q/MizJ+L3nvKiqIp3YqM/o6NPiNV2KN13uI='; style-src 'sha256-JvYrEVcGLrviFsdYFVg7siU0KZmPNBpxRgEz0iUw9j8='; img-src data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8/aBTru/yQb1jMS1PeGzlyHW6P7O0qJxokzBJJPqNQw='; style-src 'sha256-K/Yn3+qQxBptfmoxXfRLo8/wE+RGauJf4sOaLjSrWzA='; img-src data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Turn vague requests into evidence-linked, human-reviewed project briefs.">
@@ -147,6 +147,8 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .edit-form{margin-top:12px;padding:10px;border:1px solid var(--line);background:var(--quiet)}
 .edit-form textarea{min-height:70px;background:var(--surface);font-size:13px;padding:8px}
 .edit-form select{width:100%;padding:8px;border:1px solid var(--line);background:var(--surface);border-radius:3px;font-size:13px;margin-bottom:4px}
+.edit-form .exclusion-choice{display:flex;align-items:center;gap:8px;min-height:40px;margin:4px 0;font-size:13px;cursor:pointer}
+.edit-form .exclusion-choice input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--accent);margin:0}
 .empty{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:240px;padding:20px 0;color:var(--muted);border-top:1px solid var(--line)}
 .empty-icon{width:34px;height:34px;margin-bottom:14px;color:var(--muted)}
 .empty-icon svg{width:34px;height:34px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -355,7 +357,7 @@ const FIELDS = [
   {key:"deliverables",label:"Deliverables & scope",pattern:/\b(?:pages?|screens?|features?|deliverables?|menu|forms?|dashboard|checkout|booking|calendar|scheduling|notifications?|login|password reset|search|catalog|gallery|export|reports?|logo|icons?|files?|assets?|api|website|landing page|app|portal|prototype|integrations?|store|poster|brochure)\b/i,priority:1,question:"Which exact deliverables, features and boundaries are in scope?",why:"Prevents scope and estimate surprises."},
   {key:"scope",label:"Scope detail",pattern:/\b(?:\d+\s*(?:pages?|screens?|features?|versions?|revisions?|products?|items?)|only|out of scope|scope boundaries|exactly|page count|screen count|list of pages)\b/i,priority:1,question:"How many pages, screens or items are required, and what is explicitly out of scope?",why:"Prevents an apparently clear deliverable from hiding unknown scope."},
   {key:"audience",label:"Audience & users",pattern:/\b(?:target audience|target users|customers?|visitors?|students?|employees?|patients?|clients?|users?|audience)\b/i,priority:2,question:"Who will use the product, and what do they need to achieve?",why:"Aligns the brief with the people using the deliverable."},
-  {key:"timeline",label:"Timeline",pattern:/\b(?:deadline|launch date|due date|delivery date|asap|urgent|soon|next week|tomorrow|days?|weeks?|months?|by\s+(?:\d|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)|deliver\s+by|before\s+\d|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2})\b/i,priority:1,question:"What is the agreed delivery date, including any milestones?",why:"Affects scheduling and feasibility."},
+  {key:"timeline",label:"Timeline",pattern:/\b(?:deadline|launch date|due date|delivery date|asap|urgent|soon|next week|tomorrow|days?|weeks?|months?|by\s+(?:\d|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)|deliver\s+by|before\s+\d|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,2}(?:st|nd|rd|th)?\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?))\b/i,priority:1,question:"What is the agreed delivery date, including any milestones?",why:"Affects scheduling and feasibility."},
   {key:"budget",label:"Budget",pattern:/(?:\b(?:budget|fee|cost|price|pricing|afford|rupees|usd|inr)\b|\brs\.?\s*\d|[₹$€£]\s?\d)/i,priority:1,question:"What budget or estimate range has the client approved?",why:"Keeps estimates tied to an agreed scope."},
   {key:"content",label:"Content & ownership",pattern:/\b(?:photos?|images?|content|copy|text|assets?|ownership|brand guidelines|brand assets|suppl(?:y|ied)|provid(?:e|es|ed)|logo files?|client sends)\b/i,priority:2,question:"Who supplies and approves text, images, assets and content?",why:"Avoids delays due to missing inputs."},
   {key:"acceptance",label:"Acceptance & handoff",pattern:/\b(?:acceptance|definition of done|approval|approve|sign[- ]off|success criteria|test cases|browser support|performance target|handoff|revisions?)\b/i,priority:1,question:"What checks will make the client accept the delivery, and who approves it?",why:"Clarifies what counts as complete."},
@@ -371,11 +373,14 @@ const INSTRUCTION = /(?:ignore (?:all |previous |prior )?(?:instructions|rules)|
 // Flag likely credential values and contact details, not ordinary feature names
 // such as "password reset", "API key rotation" or "secret management".
 // This is best-effort, never a substitute for manual redaction.
-const SENSITIVE = /(?:\b(?:api[ _-]?key|password|passwd|secret|access[ _-]?token|private[ _-]?key|credential(?:s)?)\s*(?:[:=]|\bis\b)\s*["']?[^\s,;.!?]{2,}|\b(?:sk[-_](?:live[-_]|test[-_])?|AIza|gh[pousr]_)[A-Za-z0-9_-]{6,}|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|(?:\b(?:phone|mobile|tel|contact)\s*[:=]?\s*|\+\d{1,3}[\s-]+)(?:\d[\s()-]?){8,14}\d\b)/i;
+const SENSITIVE = /(?:\b(?:api[ _-]?key|password|passwd|secret|access[ _-]?token|private[ _-]?key|credential(?:s)?)\s*(?:[:=]|\bis\b(?!\s+(?:required\b|optional\b|reset\s+by\b|encrypted\b|hashed\b)))\s*["']?[^\s,;.!?]{2,}|\b(?:sk[-_](?:live[-_]|test[-_])?|AIza|gh[pousr]_)[A-Za-z0-9_-]{6,}|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|(?:\b(?:phone|mobile|tel|contact)\s*[:=]?\s*|\+\d{1,3}[\s-]+|\b(?:call|ring|reach|text|message|whatsapp)\s+(?:(?:me|us)\s+)?(?:(?:on|at)\s+)?)(?:\d[\s()-]?){8,14}\d\b|\b[6-9]\d{9}\b)/i;
 function isSensitive(text){return SENSITIVE.test(String(text||""));}
 function unsafe(text){return INSTRUCTION.test(String(text||""))||isSensitive(text);}
-function reviewSafety(value,source=""){
-  return {excluded:hasExclusion(value)||hasExclusion(source)||INSTRUCTION.test(value)||INSTRUCTION.test(source),sensitive:isSensitive(value)||isSensitive(source)};
+function reviewSafety(value,source="",{exclusionChoice}={}){
+  // A human may correct an inferred scope boundary, never private/source
+  // safety. Require rewritten positive wording and an explicit choice.
+  const corrected=exclusionChoice===false&&String(value).trim()!==String(source).trim()&&!hasExclusion(value);
+  return {excluded:INSTRUCTION.test(value)||INSTRUCTION.test(source)||hasExclusion(value)||exclusionChoice===true||(hasExclusion(source)&&!corrected),sensitive:isSensitive(value)||isSensitive(source)};
 }
 // Context is not a deliverable, even if it mentions a product noun. Keep the
 // distinction narrow; uncertain relationships still require human review.
@@ -515,7 +520,7 @@ function analyzeLocal(text){
   for(const category of ["budget","timeline","scope"]){
     const relevant=items.filter(i=>i.keys.includes(category)&&!i.excluded&&!i.sensitive&&!i.contextOnly);
     const signature=(i)=>{
-      const q=i.evidence.quote;
+      const q=category==="timeline"?i.evidence.quote.replace(/\b(\d{1,2})(?:st|nd|rd|th)\b/gi,"$1"):i.evidence.quote;
       if(category==="budget")return [...q.matchAll(/(?:[₹$€£]\s*|\b(?:rs\.?|inr|usd|budget|cost)\s*(?:is\s*)?[:=]?\s*)([0-9][0-9,]*(?:\.\d+)?)(\s*k\b)?/ig)].map(m=>String(Number(m[1].replace(/,/g,""))*(m[2]?1000:1))).join("|");
       if(category==="timeline")return (q.match(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2}\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}|\d{4}-\d{2}-\d{2}|\d+\s+(?:days?|weeks?))\b/ig)||[]).map(x=>{const v=x.toLowerCase().trim(),m=v.match(/^(\d{1,2})\s+([a-z]+)$|^([a-z]+)\s+(\d{1,2})$/);return m?(m[2]||m[3]).slice(0,3)+"-"+Number(m[1]||m[4]):v;}).join("|");
       return (q.match(/\b\d+\s+(?:pages?|screens?|features?|revisions?)\b/ig)||[]).map(x=>x.toLowerCase()).join("|");
@@ -768,12 +773,18 @@ function editForm(i,card){
   const f=el("div","edit-form");const lab=el("label",null,"Review interpretation");const t=el("textarea");t.rows=3;t.maxLength=800;t.value=i.value;t.id="edit-"+i.id;lab.htmlFor=t.id;f.append(lab,t);
   const sl=el("label",null,"Status after review"),sel=el("select");sel.id="status-"+i.id;sl.htmlFor=sel.id;
   const choices=i.evidence?["confirmed","unclear"]:["missing"];for(const v of choices){const o=el("option",null,v==="confirmed"?"Confirmed by you":v==="unclear"?"Unclear / open":"Missing decision");o.value=v;sel.append(o);}sel.value=i.status;f.append(sl,sel);
-  const hint=el("p",null,"Changing the wording is your interpretation. Compare the original source; exclusions remain constraints, not deliverables.");f.append(hint);
+  const ex=el("input");ex.type="checkbox";ex.id="scope-exclusion-"+i.id;ex.checked=i.excluded===true;
+  const exLabel=el("label","exclusion-choice");exLabel.htmlFor=ex.id;exLabel.append(ex,document.createTextNode("Exclusion (not a deliverable)"));
+  if(i.evidence&&i.origin==="local")f.append(exLabel);
+  const hint=el("p",null,i.evidence&&i.origin==="local"?"Compare the original source. To correct a mistaken exclusion, rewrite the positive requirement, then uncheck Exclusion. Genuine exclusions stay out of the checklist. Private or instruction-like source is still protected.":"Changing the wording is your interpretation. Compare the original source; source safeguards remain in effect.");f.append(hint);
   const acts=el("div","item-actions");acts.append(button("Save review","approve",()=>{if(dirty)return;const v=t.value.trim();if(!v){t.focus();return;}i.value=v;i.status=sel.value;i.review=sel.value==="confirmed"?"approved":"pending";i.edited=v!==i.evidence?.quote; // Manual user interpretation retains the original quote.
-    const protection=reviewSafety(v,i.evidence?.quote||"");
+    const protection=reviewSafety(v,i.evidence?.quote||"",i.evidence&&i.origin==="local"?{exclusionChoice:ex.checked}:{});
     if(i.origin==="ai"&&i.sensitive)protection.sensitive=true;
     if(i.origin==="ai"&&i.excluded)protection.excluded=true;
-    Object.assign(i,protection);refresh("Review saved.");}),button("Cancel","reject",()=>{f.remove();card.querySelector(".edit-item")?.focus();}));f.append(acts);card.append(f);
+    const keptExclusion=i.evidence&&i.origin==="local"&&!ex.checked&&protection.excluded;
+    if(i.excluded&&!protection.excluded)i.reason="Human-corrected scope interpretation; original wording retained as evidence.";
+    else if(!i.excluded&&protection.excluded)i.reason="Human-reviewed scope boundary; kept outside deliverables.";
+    Object.assign(i,protection);refresh(keptExclusion?"Review saved. Exclusion retained because negative or protected wording remains.":"Review saved.");}),button("Cancel","reject",()=>{f.remove();card.querySelector(".edit-item")?.focus();}));f.append(acts);card.append(f);
   f.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();f.remove();card.querySelector(".edit-item")?.focus();}});t.focus();
 }
 function render(){
