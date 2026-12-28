@@ -1,0 +1,28 @@
+[
+  {
+    "viewport": "desktop",
+    "passed": true,
+    "keyboardApprovalFocusRecovered": true,
+    "sourceTraceReturn": true,
+    "editEscape": true,
+    "staleReviewLocked": true,
+    "exactSourceRecovery": true,
+    "staleReviewStillBlocksExport": true,
+    "sampleCancelPreservesDraft": true,
+    "exampleSwitch": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": "mobile",
+    "passed": true,
+    "keyboardApprovalFocusRecovered": true,
+    "sourceTraceReturn": true,
+    "editEscape": true,
+    "staleReviewLocked": true,
+    "exactSourceRecovery": true,
+    "staleReviewStillBlocksExport": true,
+    "sampleCancelPreservesDraft": true,
+    "exampleSwitch": true,
+    "pageErrors": []
+  }
+]
